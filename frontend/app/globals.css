@@ -1,0 +1,495 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Add to your global CSS file */
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+  .print-preview-container {
+    padding: 1rem !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-preview-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    margin-bottom: 1rem !important;
+    gap: 1rem !important;
+  }
+
+  .print-preview-company-info,
+  .print-preview-invoice-info {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .print-preview-invoice-info {
+    text-align: left !important;
+  }
+
+  .print-preview-logo {
+    max-height: 60px !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .print-preview-table {
+    font-size: 11px !important;
+  }
+
+  .print-preview-table th,
+  .print-preview-table td {
+    padding: 6px 4px !important;
+  }
+
+  .print-preview-flex {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+
+  .print-preview-totals {
+    margin-top: 1rem !important;
+    padding: 10px !important;
+  }
+
+  .print-preview-signature,
+  .print-preview-stamp {
+    max-height: 40px !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .print-preview-container {
+    padding: 0.75rem !important;
+  }
+
+  .print-preview-table {
+    font-size: 10px !important;
+  }
+
+  .print-preview-address {
+    max-width: 100% !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: -1.6cm 15px;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 12pt;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white;
+    box-shadow: none !important;
+    border: none !important;
+    box-sizing: border-box;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-preview-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white;
+    box-sizing: border-box;
+    box-shadow: none !important;
+  }
+
+  .print-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5cm;
+    page-break-inside: avoid;
+  }
+
+  .print-preview-company-info {
+    flex: 1;
+    max-width: 60%;
+  }
+
+  .print-preview-invoice-info {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .print-preview-logo {
+    max-height: 60px;
+    max-width: 150px;
+    object-fit: contain;
+    margin-bottom: 0.3cm;
+  }
+
+  .print-preview-signature {
+    max-height: 40px;
+    max-width: 150px;
+    object-fit: contain;
+  }
+
+  .print-preview-stamp {
+    max-height: 60px;
+    max-width: 80px;
+    object-fit: contain;
+  }
+
+  .print-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1cm 0;
+    page-break-inside: avoid;
+    font-size: 10pt !important;
+  }
+
+  .print-preview-table th {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+    padding: 8px 6px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+  }
+
+  .print-preview-table td {
+    border: 1px solid #e2e8f0;
+    padding: 6px;
+    font-size: 10pt;
+  }
+
+  .print-preview-totals {
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 1cm;
+  }
+
+  .print-preview-section {
+    margin-bottom: 1cm;
+    page-break-inside: avoid;
+  }
+
+  .print-preview-flex {
+    display: flex;
+    justify-content: space-between;
+    gap: 1cm;
+  }
+
+  .print-preview-address {
+    word-wrap: break-word;
+    max-width: 300px;
+    line-height: 1.4;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid;
+  }
+}
+
+.print-preview-container {
+  width: 100%;
+  max-width: 21cm;
+  margin: 0 auto;
+  padding: 1.5cm;
+  background: white;
+  box-sizing: border-box;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.print-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5cm;
+}
+
+.print-preview-company-info {
+  flex: 1;
+  max-width: 60%;
+}
+
+.print-preview-invoice-info {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.print-preview-logo {
+  max-height: 80px;
+  max-width: 200px;
+  object-fit: contain;
+  margin-bottom: 0.5cm;
+}
+
+.print-preview-signature {
+  max-height: 50px;
+  max-width: 200px;
+  object-fit: contain;
+}
+
+.print-preview-stamp {
+  max-height: 80px;
+  max-width: 100px;
+  object-fit: contain;
+}
+
+.print-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1cm 0;
+}
+
+.print-preview-table th {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0;
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.print-preview-table td {
+  border: 1px solid #e2e8f0;
+  padding: 10px 8px;
+  font-size: 12px;
+}
+
+.print-preview-totals {
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 4px;
+  margin-top: 1cm;
+}
+
+.print-preview-section {
+  margin-bottom: 1cm;
+}
+
+.print-preview-flex {
+  display: flex;
+  justify-content: space-between;
+  gap: 1cm;
+}
+
+.print-preview-address {
+  word-wrap: break-word;
+  max-width: 300px;
+  line-height: 1.4;
+}
+
+/* Custom animations */
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+
+
+/* Custom animations */
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+@keyframes float-medium {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(90deg);
+  }
+}
+
+@keyframes pulse-slow {
+
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+/* PromptToInvoice design system */
+:root {
+  color-scheme: light;
+  --ink: #172033;
+  --muted: #667085;
+  --line: #e3e7ee;
+  --canvas: #f6f7f9;
+  --blue: #245bd6;
+  --blue-dark: #1949b3;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #91b5ff;
+  outline-offset: 2px;
+}
+
+/* Shared treatment for existing page components */
+.app-workspace { background: var(--canvas); }
+.app-content { max-width: 1380px; }
+[class*="bg-white/80"], [class*="bg-white/90"] {
+  background-color: #fff;
+  border-color: var(--line);
+  backdrop-filter: none;
+}
+[class*="backdrop-blur"] { backdrop-filter: none; }
+[class*="shadow-2xl"], [class*="shadow-xl"] { box-shadow: 0 8px 24px rgba(20, 32, 55, .08); }
+[class*="shadow-lg"] { box-shadow: 0 2px 8px rgba(20, 32, 55, .07); }
+[class*="rounded-3xl"] { border-radius: 14px; }
+[class*="rounded-2xl"] { border-radius: 12px; }
+[class*="rounded-xl"] { border-radius: 10px; }
+
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  color: var(--ink);
+  background-color: #fff;
+  border-color: #d7dce5;
+}
+input::placeholder, textarea::placeholder { color: #98a1b2; }
+input:focus, select:focus, textarea:focus {
+  border-color: #78a0f2 !important;
+  box-shadow: 0 0 0 3px rgba(36, 91, 214, .12);
+  outline: none;
+}
+
+.marketing-hero { min-height: 0; }
+.marketing-hero [class*="text-4xl"], .marketing-hero [class*="text-5xl"], .marketing-hero [class*="text-6xl"], .marketing-hero [class*="text-7xl"] { letter-spacing: -.045em; }
+
+@keyframes saas-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.saas-reveal { opacity: 0; animation: saas-enter 420ms cubic-bezier(.2,.7,.2,1) forwards; }
+
+.app-toast {
+  position: fixed;
+  z-index: 1000;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: .9rem 1rem;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  background: #f0fdf4;
+  color: #166534;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .16);
+  animation: saas-enter 180ms ease-out;
+}
+.app-toast-error { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+.app-toast-info { border-color: #bfdbfe; background: #eff6ff; color: #1e40af; }
+.app-toast button { border: 0; background: transparent; color: inherit; font-size: 1.25rem; line-height: 1; }
+
+@media (max-width: 768px) {
+  .app-content { width: 100%; }
+  .marketing-hero { padding-top: 2.5rem; padding-bottom: 3rem; }
+  [class*="overflow-x-auto"] { -webkit-overflow-scrolling: touch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .saas-reveal { opacity: 1; transform: none; }
+}

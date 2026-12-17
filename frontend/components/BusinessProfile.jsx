@@ -5,6 +5,7 @@ import { businessProfileStyles, iconColors, customStyles } from "@/assets/dummyS
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/components/ToastProvider";
 import { LoadingSpinner } from "@/components/LoadingIndicator";
+import { API_BASE_URL } from "@/lib/config";
 import {
   ImageIcon,
   SaveIcon,
@@ -12,7 +13,7 @@ import {
   RotateCcw as ResetIcon,
 } from "lucide-react";
 
-const API_BASE = "http://localhost:4000";
+const API_BASE = API_BASE_URL;
 
 const DEFAULT_META = {
   businessName: "",

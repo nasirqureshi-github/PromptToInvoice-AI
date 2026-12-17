@@ -10,8 +10,9 @@ import { invoicesStyles } from "@/assets/dummyStyles";
 import { useAuth } from "@/context/AuthContext";
 import { setNavState } from "@/lib/navState";
 import { useToast } from "@/components/ToastProvider";
+import { API_BASE_URL } from "@/lib/config";
 
-const API_BASE = "http://localhost:4000";
+const API_BASE = API_BASE_URL;
 
 /* ---------- helpers ---------- */
 /* ----------------- frontend-only: normalize image URLs ----------------- */

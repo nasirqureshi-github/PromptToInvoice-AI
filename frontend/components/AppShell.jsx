@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { appShellStyles } from '@/assets/dummyStyles';
@@ -15,6 +15,7 @@ const AppShell = ({ children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [openingCreate, setOpeningCreate] = useState(false);
+  const createNavigationTimeout = useRef(null);
 
   const [collapsed, setCollapsed] = useState(() => {
     try {
@@ -43,6 +44,25 @@ const AppShell = ({ children }) => {
       localStorage.setItem("sidebar_collapsed", collapsed ? "true" : "false");
     } catch { }
   }, [collapsed]);
+
+  useEffect(() => {
+    window.clearTimeout(createNavigationTimeout.current);
+    createNavigationTimeout.current = null;
+    setOpeningCreate(false);
+  }, [pathname]);
+
+  useEffect(() => () => window.clearTimeout(createNavigationTimeout.current), []);
+
+  const openCreateInvoice = () => {
+    if (pathname === "/app/create-invoice") {
+      setOpeningCreate(false);
+      return;
+    }
+    window.clearTimeout(createNavigationTimeout.current);
+    setOpeningCreate(true);
+    createNavigationTimeout.current = window.setTimeout(() => setOpeningCreate(false), 8000);
+    router.push("/app/create-invoice");
+  };
 
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
@@ -211,7 +231,7 @@ const AppShell = ({ children }) => {
                 </Link>
 
                 {!collapsed && (
-                  <button onClick={toggleSidebar} className={appShellStyles.collapseButton}>
+                  <button type="button" onClick={toggleSidebar} aria-label="Collapse sidebar" className={appShellStyles.collapseButton}>
                     <CollapseIcon collapsed={collapsed} />
                   </button>
                 )}
@@ -269,12 +289,15 @@ const AppShell = ({ children }) => {
           </div>
         </aside>
         {/* mobile view */}
-        <div className={appShellStyles.mobileOverlay}>
-          <div
-            className={appShellStyles.mobileBackdrop}
+        <div className={`${appShellStyles.mobileOverlay} ${mobileOpen ? "visible" : "invisible pointer-events-none"}`} aria-hidden={!mobileOpen}>
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            tabIndex={mobileOpen ? 0 : -1}
+            className={`${appShellStyles.mobileBackdrop} ${mobileOpen ? "opacity-100" : "opacity-0"}`}
             onClick={() => setMobileOpen(false)}
           />
-          <div className={appShellStyles.mobileSidebar}>
+          <div className={`${appShellStyles.mobileSidebar} ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`} role="dialog" aria-modal="true" aria-label="Workspace navigation">
             <div className={appShellStyles.mobileHeader}>
               <Link href='/' className={appShellStyles.mobileLogoLink}
                 onClick={() => setMobileOpen(false)}>
@@ -283,7 +306,7 @@ const AppShell = ({ children }) => {
                   PromptToInvoice
                 </span>
               </Link>
-              <button onClick={() => setMobileOpen(false)} className={appShellStyles.mobileCloseButton}
+              <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close navigation menu" className={appShellStyles.mobileCloseButton}
               >
                 <svg
                   className={appShellStyles.mobileCloseIcon}
@@ -367,7 +390,7 @@ const AppShell = ({ children }) => {
           >
             <div className={appShellStyles.headerTopSection}>
               <div className={appShellStyles.headerContent}>
-                <button onClick={() => setMobileOpen(true)} className={appShellStyles.mobileMenuButton}>
+                <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open navigation menu" aria-expanded={mobileOpen} className={appShellStyles.mobileMenuButton}>
                   <svg
                     className={appShellStyles.mobileMenuIcon}
                     viewBox="0 0 24 24"
@@ -385,24 +408,24 @@ const AppShell = ({ children }) => {
                 )}
                 <div className={appShellStyles.welcomeContainer}>
                   <h2 className={appShellStyles.welcomeTitle}>
-                    Welcome back,{""}
+                    Welcome back,
                     <span className={appShellStyles.welcomeName}>
                       {firstName()}
                     </span>
                   </h2>
                   <p className={appShellStyles.welcomeSubtitle}>
-                      Ready to create invoice
+                      Your workspace is ready when you are.
                   </p>
                 </div>
               </div>
             </div>
 
             <div className={appShellStyles.headerActions}>
-          <button disabled={openingCreate} aria-busy={openingCreate} onClick={()=> { setOpeningCreate(true); router.push("/app/create-invoice"); }}
+          <button type="button" disabled={openingCreate} aria-busy={openingCreate} onClick={openCreateInvoice}
             className={appShellStyles.ctaButton}>
         {openingCreate ? <LoadingSpinner /> : <CreateIcon className={appShellStyles.ctaIcon}/>}
-         <span className='hidden xs:inline'>{openingCreate ? "Opening…" : "Create Invoice"}</span>
-         <span className='xs:hidden'>{openingCreate ? "Opening…" : "Create"}</span>
+         <span className='hidden xs:inline'>Create Invoice</span>
+         <span className='xs:hidden'>Create</span>
           </button>
 
           <div className={appShellStyles.userSectionDesktop}>

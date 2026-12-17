@@ -281,14 +281,14 @@ export const appShellStyles = {
   layout: "lg:flex",
   
   // Desktop Sidebar
-  sidebar: "hidden lg:block bg-white border-r border-slate-200 transition-all duration-200 ease-in-out relative",
+  sidebar: "sticky top-0 hidden h-screen shrink-0 border-r border-slate-200/80 bg-white transition-all duration-200 ease-in-out lg:block",
   sidebarCollapsed: "w-20",
   sidebarExpanded: "w-64",
   sidebarGradient: "absolute inset-0 bg-gradient-to-b from-blue-50/5 to-transparent pointer-events-none",
-  sidebarContainer: "px-6 py-8 h-full flex flex-col justify-between relative z-10",
+  sidebarContainer: "relative z-10 flex h-full flex-col justify-between px-4 py-6",
   
   // Logo Area
-  logoContainer: "mb-9 flex items-center",
+  logoContainer: "mb-10 flex items-center",
   logoContainerCollapsed: "justify-center",
   logoLink: "inline-flex items-center group transition-all duration-300",
   logoImage: "h-10 w-10 object-contain",
@@ -298,20 +298,20 @@ export const appShellStyles = {
   collapseButton: "p-2 ml-7 rounded-lg border border-gray-200 bg-white/50 hover:bg-white hover:shadow-md transition-all duration-300 group",
   
   // Navigation
-  nav: "space-y-2",
-  sidebarLink: "group flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all duration-300 ease-out",
+  nav: "space-y-1.5",
+  sidebarLink: "group flex items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-[13px] font-medium transition-all duration-200",
   sidebarLinkCollapsed: "justify-center",
-  sidebarLinkActive: "bg-blue-50 text-blue-700 border border-blue-100",
-  sidebarLinkInactive: "text-gray-600 hover:text-gray-900 hover:bg-white hover:shadow-md",
+  sidebarLinkActive: "border-blue-100 bg-blue-50 text-blue-800 shadow-sm shadow-blue-900/[0.03]",
+  sidebarLinkInactive: "text-slate-600 hover:bg-slate-50 hover:text-slate-950",
   sidebarIcon: "transition-all duration-300",
-  sidebarIconActive: "text-blue-600 scale-110",
-  sidebarIconInactive: "text-gray-400 group-hover:text-gray-600 group-hover:scale-105",
+  sidebarIconActive: "text-blue-700",
+  sidebarIconInactive: "text-slate-400 group-hover:text-slate-600",
   sidebarText: "flex-1 transition-all duration-300",
-  sidebarActiveIndicator: "w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse",
+  sidebarActiveIndicator: "ml-auto h-1.5 w-1.5 rounded-full bg-blue-600",
   
   // User Area
   userSection: "mt-auto",
-  userDivider: "border-t border-gray-200/60 pt-6",
+  userDivider: "border-t border-slate-200 pt-4",
   userDividerCollapsed: "px-1",
   userDividerExpanded: "px-2",
   logoutButton: "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 hover:shadow-sm transition-all duration-300 group",
@@ -321,24 +321,24 @@ export const appShellStyles = {
   collapseButtonCollapsed: "justify-center w-10",
   
   // Mobile Sidebar
-  mobileOverlay: "lg:hidden fixed inset-0 z-50",
-  mobileBackdrop: "absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-300",
-  mobileSidebar: "absolute inset-y-0 left-0 w-80 bg-white/90 backdrop-blur-xl border-r border-gray-200/60 p-6 overflow-auto transform transition-transform duration-300",
+  mobileOverlay: "fixed inset-0 z-50 lg:hidden",
+  mobileBackdrop: "absolute inset-0 bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-200",
+  mobileSidebar: "absolute inset-y-0 left-0 w-80 max-w-[88vw] transform overflow-auto border-r border-slate-200 bg-white p-5 shadow-2xl transition-transform duration-200",
   mobileHeader: "mb-8 flex items-center justify-between",
   mobileLogoLink: "inline-flex items-center",
   mobileLogoImage: "h-10 w-10 object-contain",
   mobileLogoText: "font-bold text-xl ml-3 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent",
   mobileCloseButton: "p-2 rounded-lg border border-gray-200 hover:border-gray-300 hover:bg-white transition-all duration-300",
   mobileCloseIcon: "w-5 h-5 text-gray-600",
-  mobileNav: "space-y-2",
-  mobileNavLink: "flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all duration-300",
-  mobileNavLinkActive: "bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 border border-blue-100",
-  mobileNavLinkInactive: "text-gray-600 hover:text-gray-900 hover:bg-white hover:shadow-sm",
+  mobileNav: "space-y-1.5",
+  mobileNavLink: "flex items-center gap-3 rounded-lg border border-transparent px-3 py-3 text-sm font-medium transition-colors",
+  mobileNavLinkActive: "border-blue-100 bg-blue-50 text-blue-800",
+  mobileNavLinkInactive: "text-slate-600 hover:bg-slate-50 hover:text-slate-950",
   mobileLogoutSection: "mt-8 border-t border-gray-200/60 pt-6",
   mobileLogoutButton: "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition-all duration-300",
   
   // Header
-  header: "flex flex-col sm:flex-row sm:items-center justify-between px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200 sticky top-0 z-40 transition-all duration-200 min-h-16",
+  header: "sticky top-0 z-40 flex min-h-[72px] flex-col justify-between border-b border-slate-200/80 bg-white/95 px-4 shadow-[0_1px_8px_rgba(15,23,42,0.03)] backdrop-blur-xl transition-shadow duration-200 sm:flex-row sm:items-center sm:px-6 lg:px-8",
   headerScrolled: "shadow-sm",
   headerNotScrolled: "shadow-none",
   headerTopSection: "flex items-center justify-between sm:justify-start w-full sm:w-auto py-3 sm:py-0",
@@ -347,28 +347,28 @@ export const appShellStyles = {
   mobileMenuIcon: "w-5 h-5 text-gray-700",
   desktopCollapseButton: "hidden lg:flex items-center justify-center p-2 rounded-xl border border-gray-200 bg-white/50 hover:bg-white hover:shadow-md transition-all duration-300",
   welcomeContainer: "flex flex-col",
-  welcomeTitle: "text-base sm:text-lg font-semibold text-slate-900 tracking-tight",
-  welcomeName: "bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent",
-  welcomeSubtitle: "text-xs sm:text-sm text-gray-600 mt-0.5 sm:mt-1",
+  welcomeTitle: "text-sm font-semibold tracking-tight text-slate-900 sm:text-base",
+  welcomeName: "ml-1 text-blue-700",
+  welcomeSubtitle: "mt-0.5 text-[11px] text-slate-500 sm:text-xs",
   mobileUserAvatar: "lg:hidden flex items-center gap-2",
   mobileAvatar: "w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-semibold shadow-lg",
   
   // Header Actions
-  headerActions: "flex items-center justify-between sm:justify-end gap-3 sm:gap-4 pb-3 sm:pb-0 border-t border-gray-100 sm:border-t-0 pt-3 sm:pt-0",
-  ctaButton: "group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors text-sm flex-1 sm:flex-none justify-center",
+  headerActions: "flex items-center justify-between gap-3 border-t border-slate-100 pb-3 pt-3 sm:justify-end sm:border-t-0 sm:p-0 sm:pl-4",
+  ctaButton: "group inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-blue-800 disabled:cursor-wait disabled:opacity-70 sm:flex-none",
   ctaIcon: "w-4 h-4 text-white",
   ctaArrow: "w-0 group-hover:w-2 group-hover:ml-1 transition-all duration-300 overflow-hidden hidden sm:block",
-  userSectionDesktop: " lg:flex md:flex items-center gap-4 pl-4 border-l border-gray-200/60",
+  userSectionDesktop: "hidden items-center gap-3 border-l border-slate-200 pl-4 md:flex",
   userInfo: "hidden sm:block text-right",
   userName: "text-sm font-medium text-gray-900",
   userEmail: "text-xs text-gray-500",
   userAvatarContainer: "relative ",
-  userAvatar: "w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-semibold shadow-lg transform hover:scale-105 transition-all duration-300 cursor-pointer group",
+  userAvatar: "group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-800 ring-1 ring-blue-100 transition hover:bg-blue-100",
   userAvatarBorder: "absolute inset-0 rounded-2xl border-2 border-white/20 group-hover:border-white/40 transition-all duration-300",
   userStatus: "absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-white shadow-sm",
   
   // Main Content
-  main: "p-4 sm:p-6 lg:p-8",
+  main: "min-h-[calc(100vh-72px)] bg-[#f6f8fb] p-4 sm:p-6 lg:p-8",
   mainContainer: "max-w-7xl mx-auto app-content"
 };
 
@@ -376,79 +376,79 @@ export const appShellStyles = {
 
 export const dashboardStyles = {
   // Layout
-  pageContainer: "space-y-7 font-sans",
+  pageContainer: "space-y-6 font-sans sm:space-y-7",
   
   // Header
-  headerContainer: "text-center lg:text-left",
-  headerTitle: "text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight",
-  headerSubtitle: "mt-2 text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0",
+  headerContainer: "text-left",
+  headerTitle: "text-2xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-3xl",
+  headerSubtitle: "mt-1.5 max-w-2xl text-sm leading-6 text-slate-500 sm:text-[15px]",
   
   // KPI Grid
-  kpiGrid: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8",
+  kpiGrid: "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-5",
   
   // Main Content Grid
-  mainGrid: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-4 gap-8",
-  sidebarColumn: "xl:col-span-1 space-y-6",
-  contentColumn: "xl:col-span-3",
+  mainGrid: "grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,2.35fr)]",
+  sidebarColumn: "grid gap-5 sm:grid-cols-2 xl:grid-cols-1",
+  contentColumn: "min-w-0",
   
   // Cards
-  cardContainer: "bg-white/80 backdrop-blur-xl rounded-2xl border border-gray-200/60 shadow-sm",
-  cardContainerOverflow: "bg-white/80 backdrop-blur-xl rounded-2xl border border-gray-200/60 shadow-sm overflow-hidden",
+  cardContainer: "rounded-2xl border border-slate-200 bg-white shadow-[0_8px_24px_-20px_rgba(15,23,42,0.25)]",
+  cardContainerOverflow: "overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_24px_-20px_rgba(15,23,42,0.25)]",
   
   // Quick Stats Card
-  quickStatsCard: "bg-slate-900 rounded-xl p-6 text-white",
-  quickStatsTitle: "font-semibold text-lg mb-4",
-  quickStatsRow: "flex justify-between items-center",
-  quickStatsLabel: "text-blue-100",
-  quickStatsValue: "font-semibold",
+  quickStatsCard: "rounded-2xl border border-slate-800 bg-slate-950 p-5 text-white shadow-[0_14px_30px_-22px_rgba(15,23,42,0.7)] sm:p-6",
+  quickStatsTitle: "mb-4 text-sm font-semibold tracking-tight text-white",
+  quickStatsRow: "flex items-center justify-between border-t border-white/10 py-3 first:border-0 first:pt-0 last:pb-0",
+  quickStatsLabel: "text-xs text-slate-400",
+  quickStatsValue: "text-sm font-semibold tabular-nums text-slate-100",
   
   // Quick Actions
-  quickActionsContainer: "space-y-3",
-  quickActionButton: "w-full flex items-center gap-3 p-3 rounded-xl transition-all duration-200 group",
-  quickActionIconContainer: "p-2 rounded-lg group-hover:scale-110 transition-transform",
+  quickActionsContainer: "space-y-2",
+  quickActionButton: "group flex w-full items-center gap-3 rounded-lg p-2.5 text-left text-[13px] transition-colors duration-150",
+  quickActionIconContainer: "flex h-9 w-9 items-center justify-center rounded-lg transition-transform group-hover:scale-105",
   quickActionText: "font-medium",
   
   // Quick Action Color Variants
-  quickActionBlue: "bg-blue-50 text-blue-700 hover:bg-blue-100",
-  quickActionGray: "bg-gray-50 text-gray-700 hover:bg-gray-100",
+  quickActionBlue: "bg-blue-50 text-blue-800 hover:bg-blue-100",
+  quickActionGray: "text-slate-600 hover:bg-slate-50 hover:text-slate-950",
   
   // Table Styles
-  tableHeader: "px-6 py-5 border-b border-gray-200/60",
-  tableHeaderContent: "flex flex-col sm:flex-row sm:items-center sm:justify-between",
-  tableTitle: "text-lg font-semibold text-gray-900",
-  tableSubtitle: "text-sm text-gray-600 mt-1",
-  tableActionButton: "mt-3 sm:mt-0 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors duration-200",
+  tableHeader: "border-b border-slate-200 px-4 py-4 sm:px-5",
+  tableHeaderContent: "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
+  tableTitle: "text-sm font-semibold tracking-tight text-slate-900 sm:text-base",
+  tableSubtitle: "mt-1 text-xs text-slate-500",
+  tableActionButton: "inline-flex items-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-50 sm:self-auto",
   
   // Table
   tableContainer: "overflow-x-auto",
   table: "w-full",
-  tableHead: "bg-gray-50/80 border-b border-gray-200/60",
-  tableHeaderCell: "px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider",
+  tableHead: "border-b border-slate-200 bg-slate-50/80",
+  tableHeaderCell: "whitespace-nowrap px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500 sm:px-5",
   tableHeaderCellRight: "px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider",
-  tableBody: "divide-y divide-gray-200/60",
-  tableRow: "hover:bg-gray-50/50 transition-colors duration-150 group cursor-pointer",
-  tableCell: "px-6 py-4",
+  tableBody: "divide-y divide-slate-100",
+  tableRow: "group cursor-pointer transition-colors duration-150 hover:bg-slate-50/80",
+  tableCell: "whitespace-nowrap px-4 py-3.5 sm:px-5",
   
   // Client Avatar
-  clientAvatar: "w-10 h-10 rounded-lg bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center text-blue-600 font-medium group-hover:scale-110 transition-transform duration-200",
-  clientInfo: "font-medium text-gray-900 group-hover:text-blue-600 transition-colors",
-  clientSubInfo: "text-sm text-gray-500",
+  clientAvatar: "flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-800 ring-1 ring-blue-100 transition-transform duration-150 group-hover:scale-105",
+  clientInfo: "text-[13px] font-semibold text-slate-800 transition-colors group-hover:text-blue-700",
+  clientSubInfo: "mt-0.5 text-[10px] text-slate-400",
   
   // Amount Cell
-  amountCell: "font-medium text-gray-900",
+  amountCell: "text-[13px] font-semibold tabular-nums text-slate-800",
   
   // Date Cell
-  dateCell: "text-sm text-gray-900",
+  dateCell: "text-xs tabular-nums text-slate-600",
   
   // Action Button
-  actionButton: "inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 group/btn",
+  actionButton: "group/btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-semibold text-slate-500 transition hover:bg-blue-50 hover:text-blue-700",
   
   // Empty State
-  emptyState: "px-6 py-12 text-center",
-  emptyStateIcon: "w-12 h-12 mx-auto text-gray-300",
-  emptyStateText: "text-gray-500 space-y-2",
-  emptyStateMessage: "font-medium",
-  emptyStateAction: "text-blue-600 hover:text-blue-700 font-medium",
+  emptyState: "px-6 py-14 text-center",
+  emptyStateIcon: "mx-auto h-10 w-10 text-slate-300",
+  emptyStateText: "space-y-2 text-slate-500",
+  emptyStateMessage: "text-sm font-semibold text-slate-700",
+  emptyStateAction: "mt-1 inline-flex rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800",
   
   // Color variants for quick action icons
   quickActionIconBlue: "bg-blue-100",
@@ -854,7 +854,7 @@ export const invoicePreviewStyles = {
 // src/assets/dummyStyles.js (add these to the existing export)
 export const pricingStyles = {
   // Section
-  section: "relative py-16 md:py-20 bg-slate-50 border-b border-slate-200 overflow-hidden",
+  section: "relative overflow-hidden border-y border-slate-200 bg-white py-20 md:py-24",
   
   // Background Elements
   bgElement1: "hidden",
@@ -862,26 +862,26 @@ export const pricingStyles = {
   bgElement3: "hidden",
   
   // Container
-  container: "relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+  container: "relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10",
   
   // Header Section
-  headerContainer: "text-center max-w-3xl mx-auto mb-16",
-  badge: "inline-flex items-center px-4 py-2 rounded-full bg-blue-50 border border-blue-100 mb-6",
-  badgeDot: "w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse",
-  badgeText: "text-sm font-medium text-blue-700",
-  title: "text-2xl md:text-5xl lg:text-5xl xl:text-5xl font-bold text-gray-900 tracking-tight mb-6",
-  titleGradient: "bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent",
-  description: "text-md md:text-xl lg:text-xl xl:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto mb-8",
+  headerContainer: "mx-auto mb-12 max-w-3xl text-center md:mb-14",
+  badge: "mb-5 inline-flex items-center rounded-full border border-blue-100 bg-blue-50 px-3.5 py-1.5",
+  badgeDot: "mr-2 h-1.5 w-1.5 rounded-full bg-blue-600",
+  badgeText: "text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-800",
+  title: "mb-4 text-3xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-4xl md:text-5xl",
+  titleGradient: "bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent",
+  description: "mx-auto mb-7 max-w-2xl text-base leading-7 text-slate-600 md:text-lg md:leading-8",
   
   // Billing Toggle
-  billingToggle: "inline-flex items-center bg-white/80 backdrop-blur-sm rounded-2xl p-2 border border-gray-200/60 shadow-sm",
-  billingButton: "px-6 py-3 rounded-xl font-semibold transition-all duration-300",
-  billingButtonActive: "bg-blue-600 text-white shadow-sm",
-  billingButtonInactive: "text-gray-600 hover:text-gray-900",
-  billingBadge: "ml-2 text-sm line-clamp-2 md:line-clamp-0 lg:line-clamp-0 xl:line-clamp-0 bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full",
+  billingToggle: "inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 shadow-sm",
+  billingButton: "rounded-lg px-4 py-2.5 text-xs font-semibold transition-all duration-200 sm:px-5 sm:text-sm",
+  billingButtonActive: "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/80",
+  billingButtonInactive: "text-slate-500 hover:text-slate-900",
+  billingBadge: "ml-1.5 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-700 sm:ml-2 sm:text-xs",
   
   // Pricing Grid
-  grid: "grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-10 lg:gap-6 relative",
+  grid: "relative grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6",
   
   // Additional Info
   additionalInfo: "mt-16 text-center",
@@ -899,16 +899,16 @@ export const pricingStyles = {
 
 export const pricingCardStyles = {
   // Card Container
-  card: "group relative bg-white rounded-xl p-6 border transition-shadow overflow-hidden",
-  cardPopular: "border-blue-300 shadow-md overflow-visible z-10",
-  cardRegular: "border-slate-200 shadow-sm hover:shadow-md overflow-hidden",
+  card: "group relative overflow-hidden rounded-2xl border bg-white p-6 transition duration-200 hover:-translate-y-0.5 sm:p-7",
+  cardPopular: "z-10 overflow-visible border-blue-300 shadow-[0_16px_45px_-22px_rgba(37,99,235,0.35)] ring-1 ring-blue-100",
+  cardRegular: "border-slate-200 shadow-[0_8px_25px_-20px_rgba(15,23,42,0.25)] hover:border-slate-300 hover:shadow-lg",
   
   // Popular Badge
   popularBadge: "absolute -top-4 left-1/2 -translate-x-1/2 z-40",
-  popularBadgeContent: "bg-gradient-to-r from-amber-500 to-orange-600 text-white px-4 py-1 rounded-full text-sm font-semibold shadow-lg",
+  popularBadgeContent: "rounded-full border border-blue-200 bg-white px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-blue-800 shadow-sm",
   
   // Gradient Overlay
-  gradientOverlay: "absolute inset-0 bg-gradient-to-br from-blue-50/30 to-indigo-50/20 opacity-60 z-0 pointer-events-none rounded-3xl",
+  gradientOverlay: "pointer-events-none absolute inset-0 z-0 rounded-2xl bg-gradient-to-br from-blue-50/55 via-white/30 to-indigo-50/40",
   
   // Animated Border
   animatedBorder: "absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-500 to-indigo-500 opacity-0 group-hover:opacity-5 transition-opacity duration-500 z-10",
@@ -917,34 +917,34 @@ export const pricingCardStyles = {
   content: "relative z-20",
   
   // Header
-  header: "text-center mb-8",
-  title: "text-2xl font-bold",
-  titlePopular: "text-gray-900",
-  titleRegular: "text-gray-800",
-  description: "text-gray-600 mt-2",
+  header: "mb-7 text-center",
+  title: "text-xl font-semibold tracking-tight",
+  titlePopular: "text-slate-950",
+  titleRegular: "text-slate-900",
+  description: "mt-2 text-sm leading-6 text-slate-500",
   
   // Price
-  priceContainer: "text-center mb-8",
+  priceContainer: "mb-7 text-center",
   priceWrapper: "flex items-baseline justify-center gap-1",
-  price: "text-4xl lg:text-5xl font-bold",
-  pricePopular: "bg-gradient-to-r from-rose-600 to-indigo-600 bg-clip-text",
-  priceRegular: "text-gray-900",
-  period: "text-gray-500 text-lg",
+  price: "text-4xl font-semibold tracking-[-0.05em] lg:text-[2.75rem]",
+  pricePopular: "bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent",
+  priceRegular: "text-slate-950",
+  period: "text-base text-slate-500",
   annualBadge: "text-sm text-emerald-600 font-medium bg-emerald-50 px-3 py-1 rounded-full mt-2 inline-block",
   
   // Features
-  featuresList: "space-y-4 mb-8",
-  featureItem: "flex items-center gap-3 text-gray-600",
+  featuresList: "mb-8 space-y-3.5",
+  featureItem: "flex items-center gap-3 text-slate-600",
   featureIcon: "w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0",
-  featureIconPopular: "bg-blue-100 text-blue-600",
-  featureIconRegular: "bg-gray-100 text-gray-500",
-  featureText: "text-sm lg:text-base",
+  featureIconPopular: "bg-blue-50 text-blue-700",
+  featureIconRegular: "bg-slate-100 text-slate-500",
+  featureText: "text-[13px] leading-5",
   
   // CTA Button
-  ctaButton: "w-full py-3 px-5 rounded-lg font-medium transition-colors cursor-pointer duration-200 group/btn",
-  ctaButtonPopular: "bg-blue-600 text-white shadow-sm hover:bg-blue-700",
-  ctaButtonRegular: "bg-white border border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-50",
-  ctaButtonText: "inline-block transition-transform duration-300",
+  ctaButton: "w-full cursor-pointer rounded-lg px-5 py-3 text-sm font-semibold transition duration-200 group/btn disabled:cursor-wait disabled:opacity-70",
+  ctaButtonPopular: "bg-blue-700 text-white shadow-sm hover:bg-blue-800",
+  ctaButtonRegular: "border border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50",
+  ctaButtonText: "inline-flex items-center justify-center gap-2 transition-transform duration-300",
   ctaButtonTextPopular: "group-hover/btn:translate-x-1",
   ctaButtonTextRegular: "group-hover/btn:translate-y-0.5",
   
@@ -1041,7 +1041,7 @@ export const navbarStyles = {
 
 export const kpiCardStyles = {
   // Card Container
-  cardContainer: "group relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-gray-200/60 shadow-sm hover:shadow-xl transition-all duration-500 ease-out hover:scale-[1.02] hover:border-gray-300/60 overflow-hidden",
+  cardContainer: "group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.25)] transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:p-6",
   
   // Background Effects
   animatedBackground: "absolute inset-0 bg-gradient-to-br from-blue-50/0 via-indigo-50/0 to-purple-50/0 group-hover:from-blue-50/30 group-hover:via-indigo-50/20 group-hover:to-purple-50/10 transition-all duration-500 ease-out",
@@ -1051,27 +1051,27 @@ export const kpiCardStyles = {
   content: "relative z-10",
   headerContainer: "flex items-center justify-between",
   mainContent: "flex-1 min-w-0",
-  iconTrendContainer: "flex items-center gap-3 mb-3",
+  iconTrendContainer: "mb-5 flex items-center justify-between",
   
   // Icon
-  iconContainer: "p-3 rounded-xl bg-gradient-to-br shadow-lg group-hover:scale-110 transition-transform duration-300",
-  icon: "w-5 h-5 text-white",
+  iconContainer: "flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br shadow-sm transition-transform duration-200 group-hover:scale-105",
+  icon: "h-[18px] w-[18px] text-white",
   
   // Trend Badge
-  trendBadge: "inline-flex items-center gap-1 px-2 py-1 rounded-full border text-xs font-medium",
-  trendBadgePositive: "text-emerald-600 bg-emerald-50 border-emerald-200",
-  trendBadgeNegative: "text-rose-600 bg-rose-50 border-rose-200",
-  trendBadgeNeutral: "text-gray-600 bg-gray-50 border-gray-200",
+  trendBadge: "inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-semibold",
+  trendBadgePositive: "border-emerald-100 bg-emerald-50 text-emerald-700",
+  trendBadgeNegative: "border-rose-100 bg-rose-50 text-rose-700",
+  trendBadgeNeutral: "border-slate-200 bg-slate-50 text-slate-600",
   trendIcon: "w-3 h-3",
   trendIconNegative: "rotate-180",
   
   // Text Content
-  textContent: "space-y-2",
-  title: "text-sm font-medium text-gray-600 tracking-wide uppercase",
-  value: "text-2xl lg:text-3xl font-bold text-gray-900 tracking-tight",
+  textContent: "space-y-1.5",
+  title: "text-xs font-medium text-slate-500",
+  value: "text-2xl font-semibold tracking-[-0.04em] text-slate-950 tabular-nums lg:text-[1.8rem]",
   
   // Hint
-  hint: "text-xs text-gray-500 font-medium flex items-center gap-1",
+  hint: "flex items-center gap-1 text-[11px] font-medium text-slate-400",
   hintIcon: "w-3 h-3",
   
   // Progress Bar
@@ -1139,11 +1139,11 @@ export const loginStyles = {
 // src/assets/dummyStyles.js (add these to the existing export)
 export const footerStyles = {
   // Footer Container
-  footer: "mt-24 border-t border-gray-100 bg-white",
+  footer: "border-t border-slate-200 bg-white",
 
   // Outer container: mobile = stacked/centered, md+ = row with spaced items; responsive paddings
   container:
-    "max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-6 sm:py-8 flex flex-col md:flex-row justify-center md:justify-between items-center gap-4 md:gap-0",
+    "mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-8 sm:px-8 md:flex-row lg:px-10",
 
   // Copyright Text: smaller on very small screens, larger on lg/xl; centered on mobile, left on md+
   copyright:
@@ -1151,9 +1151,9 @@ export const footerStyles = {
 
   // Links Container: stack on mobile, inline on md+; spacing increases with breakpoints
   links:
-    "flex flex-col md:flex-row items-center gap-2 md:gap-4 lg:gap-6 mt-2 md:mt-0",
+    "mt-2 flex items-center gap-5 md:mt-0 md:gap-7",
 
   // Individual link: responsive text sizing and smooth color transition
   link:
-    "text-sm md:text-sm lg:text-base text-gray-600 hover:text-indigo-600 transition-colors duration-200"
+    "text-xs font-medium text-slate-500 transition-colors hover:text-blue-700 sm:text-sm"
 };

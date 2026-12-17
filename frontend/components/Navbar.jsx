@@ -1,163 +1,88 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react'
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ReceiptText } from 'lucide-react';
-import { navbarStyles } from '@/assets/dummyStyles';
-import { SignedOut, useAuth } from '@/context/AuthContext';
-import { LoadingSpinner } from '@/components/LoadingIndicator';
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowRight, FileText, Menu, ReceiptText, X } from "lucide-react";
+import { SignedOut, useAuth } from "@/context/AuthContext";
+import { LoadingSpinner } from "@/components/LoadingIndicator";
 
-const Navbar = () => {
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [navigatingTo, setNavigatingTo] = useState("");
+  const { isSignedIn } = useAuth();
+  const router = useRouter();
 
-    const [open, setOpen] = useState(false);
-    const [profileOpen, setProfileOpen] = useState(false);
-    const [navigatingTo, setNavigatingTo] = useState("");
-
-    const { isSignedIn } = useAuth();
-
-    const router = useRouter();
-    const profileRef = useRef(null);
-
-    useEffect(() => {
-        if (isSignedIn) {
-            const pathname = window.location.pathname || "/";
-            if (
-                pathname === '/login' ||
-                pathname === '/signup' ||
-                pathname.startsWith('/auth') ||
-                pathname === "/"
-            ) {
-                router.replace("/app/dashboard");
-            }
-        }
-    }, [isSignedIn, router]);
-
-    useEffect(() => {
-        function onDocClick(e) {
-            if (!profileRef.current) return;
-            if (!profileRef.current.contains(e.target)) {
-                setProfileOpen(false);
-            }
-        }
-
-        if (profileOpen) {
-            document.addEventListener("mousedown", onDocClick);
-            document.addEventListener("touchstart", onDocClick);
-        }
-
-        return () => {
-            document.removeEventListener("mousedown", onDocClick);
-            document.removeEventListener("touchstart", onDocClick);
-        };
-    }, [profileOpen]);
-
-    function openSignIn() {
-        setNavigatingTo("login");
-        setOpen(false);
-        router.push("/login");
+  useEffect(() => {
+    if (isSignedIn) {
+      const pathname = window.location.pathname || "/";
+      if (pathname === "/login" || pathname === "/signup" || pathname.startsWith("/auth") || pathname === "/") {
+        router.replace("/app/dashboard");
+      }
     }
+  }, [isSignedIn, router]);
 
-    function openSignUp() {
-        setNavigatingTo("signup");
-        setOpen(false);
-        router.push("/signup");
-    }
+  function navigateTo(path, destination) {
+    setNavigatingTo(destination);
+    setOpen(false);
+    router.push(path);
+  }
 
-    return (
-        <header className={navbarStyles.header}>
-            <div className={navbarStyles.container}>
-                <nav className={navbarStyles.nav}>
-                    <div className={navbarStyles.logoSection}>
-                        <Link href='/' className={navbarStyles.logoLink}>
-                            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-700 text-white shadow-sm" aria-hidden="true">
-                                <ReceiptText className="h-[18px] w-[18px]" strokeWidth={2.1} />
-                            </span>
-                            <span className={navbarStyles.logoText}>
-                                PromptToInvoice
-                            </span>
-                        </Link>
+  return (
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 shadow-[0_1px_8px_rgba(15,23,42,0.03)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+        <div className="flex items-center gap-10">
+          <Link href="/" className="group inline-flex items-center gap-3 rounded-md" aria-label="PromptToInvoice home">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-indigo-600 text-white shadow-[0_5px_12px_rgba(37,99,235,0.2)] transition-transform group-hover:-translate-y-0.5">
+              <ReceiptText className="h-[19px] w-[19px]" strokeWidth={2} aria-hidden="true" />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="text-[15px] font-bold tracking-[-0.035em] text-slate-950">PromptToInvoice</span>
+              <span className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.19em] text-slate-400">Invoice workspace</span>
+            </span>
+          </Link>
 
-                        <div className={navbarStyles.desktopNav}>
-                            <a href='#features' className={navbarStyles.navLink}>
-                                Features
-                            </a>
-                            <a href='#pricing' className={navbarStyles.navLinkInactive}>
-                                Pricing
-                            </a>
-                        </div>
-                    </div>
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+            <a href="#features" className="text-[13px] font-medium text-slate-600 transition-colors hover:text-blue-700">Features</a>
+            <a href="#how-it-works" className="text-[13px] font-medium text-slate-600 transition-colors hover:text-blue-700">How it works</a>
+            <a href="#pricing" className="text-[13px] font-medium text-slate-600 transition-colors hover:text-blue-700">Pricing</a>
+          </nav>
+        </div>
 
-                    <div className='flex items-center gap-4'>
-                        <div className={navbarStyles.authSection}>
-                            <SignedOut>
-                                <button onClick={openSignIn} className={navbarStyles.signInButton} type='button' disabled={Boolean(navigatingTo)} aria-busy={navigatingTo === "login"}>
-                                    {navigatingTo === "login" && <LoadingSpinner />}
-                                    {navigatingTo === "login" ? "Opening sign in…" : "Sign in"}
-                                </button>
-                                <button onClick={openSignUp} className={navbarStyles.signUpButton} type='button' disabled={Boolean(navigatingTo)} aria-busy={navigatingTo === "signup"}>
-                                    <div className={navbarStyles.signUpOverlay}></div>
-                                    {navigatingTo === "signup" ? <><LoadingSpinner /><span className={navbarStyles.signUpText}>Opening…</span></> : <span className={navbarStyles.signUpText}>Get Started</span>}
-                                    <svg
-                                        className={navbarStyles.signUpIcon}
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                    >
-                                        <path d="M5 12h14m-7-7l7 7-7 7" />
-                                    </svg>
-                                </button>
-                            </SignedOut>
-                            {isSignedIn && (
-                                <Link href="/app/dashboard" className={navbarStyles.signInButton}>
-                                    Dashboard
-                                </Link>
-                            )}
-                        </div>
+        <div className="hidden items-center gap-3 md:flex">
+          <SignedOut>
+            <button type="button" onClick={() => navigateTo("/login", "login")} disabled={Boolean(navigatingTo)} aria-busy={navigatingTo === "login"} className="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-[13px] font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-950 disabled:cursor-wait">
+              {navigatingTo === "login" && <LoadingSpinner />}
+              Sign in
+            </button>
+            <button type="button" onClick={() => navigateTo("/signup", "signup")} disabled={Boolean(navigatingTo)} aria-busy={navigatingTo === "signup"} className="inline-flex h-10 items-center gap-2 rounded-lg bg-blue-700 px-4 text-[13px] font-semibold text-white shadow-sm transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-wait">
+              {navigatingTo === "signup" ? <LoadingSpinner /> : <FileText className="h-4 w-4" aria-hidden="true" />}
+              Get started
+              {navigatingTo !== "signup" && <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
+            </button>
+          </SignedOut>
+          {isSignedIn && <Link href="/app/dashboard" className="inline-flex h-10 items-center rounded-lg bg-slate-950 px-4 text-[13px] font-semibold text-white transition hover:bg-slate-800">Open workspace <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>}
+        </div>
 
-                        <button onClick={() => setOpen(!open)} className={navbarStyles.mobileMenuButton}>
-                            <div className={navbarStyles.mobileMenuIcon}>
-                                <span className={`${navbarStyles.mobileMenuLine1}${open ? navbarStyles.mobileMenuLine1Open : navbarStyles.mobileMenuLine1Closed}`}></span>
-                                <span className={`${navbarStyles.mobileMenuLine2}${open ? navbarStyles.mobileMenuLine2Open : navbarStyles.mobileMenuLine2Closed}`}></span>
-                                <span className={`${navbarStyles.mobileMenuLine3}${open ? navbarStyles.mobileMenuLine3Open : navbarStyles.mobileMenuLine3Closed}`}></span>
-                            </div>
-                        </button>
-                    </div>
-                </nav>
-            </div>
+        <button type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-50 md:hidden">
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
 
-            <div className={`${open ? "block" : "hidden"} ${navbarStyles.mobileMenu}`}>
-                <div className={navbarStyles.mobileMenuContainer}>
-                    <a href='#features' className={navbarStyles.mobileNavLink}>
-                        Features
-                    </a>
-                    <a href='#pricing' className={navbarStyles.mobileNavLink}>
-                        Pricing
-                    </a>
-
-                    <div className={navbarStyles.mobileAuthSection}>
-                        <SignedOut>
-                            <button onClick={openSignIn} className={navbarStyles.mobileSignIn} disabled={Boolean(navigatingTo)} aria-busy={navigatingTo === "login"}>
-                                {navigatingTo === "login" && <LoadingSpinner />}
-                                {navigatingTo === "login" ? "Opening sign in…" : "Sign in"}
-                            </button>
-
-                            <button onClick={openSignUp} className={navbarStyles.mobileSignIn} disabled={Boolean(navigatingTo)} aria-busy={navigatingTo === "signup"}>
-                                {navigatingTo === "signup" && <LoadingSpinner />}
-                                {navigatingTo === "signup" ? "Opening…" : "Get Started"}
-                            </button>
-                        </SignedOut>
-                        {isSignedIn && (
-                            <Link href="/app/dashboard" className={navbarStyles.mobileSignIn}>
-                                Dashboard
-                            </Link>
-                        )}
-                    </div>
-                </div>
-            </div>
-        </header>
-    )
+      {open && <div className="border-t border-slate-100 bg-white px-5 py-4 shadow-lg md:hidden">
+        <nav className="mx-auto flex max-w-7xl flex-col gap-1" aria-label="Mobile navigation">
+          <a href="#features" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Features</a>
+          <a href="#how-it-works" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">How it works</a>
+          <a href="#pricing" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Pricing</a>
+          <div className="mt-2 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
+            <SignedOut>
+              <button type="button" onClick={() => navigateTo("/login", "login")} disabled={Boolean(navigatingTo)} aria-busy={navigatingTo === "login"} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700">{navigatingTo === "login" && <LoadingSpinner />}Sign in</button>
+              <button type="button" onClick={() => navigateTo("/signup", "signup")} disabled={Boolean(navigatingTo)} aria-busy={navigatingTo === "signup"} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 text-sm font-semibold text-white">{navigatingTo === "signup" && <LoadingSpinner />}Get started</button>
+            </SignedOut>
+            {isSignedIn && <Link href="/app/dashboard" onClick={() => setOpen(false)} className="col-span-2 inline-flex h-11 items-center justify-center rounded-lg bg-slate-950 text-sm font-semibold text-white">Open workspace</Link>}
+          </div>
+        </nav>
+      </div>}
+    </header>
+  );
 }
-
-export default Navbar;

@@ -9,12 +9,12 @@ import businessProfileRouter from "./routes/businessProfileRouter.js";
 import aiInvoiceRouter from "./routes/aiInvoiceRouter.js";
 
 const app = express();
-const port = 4000;
+const port = Number(process.env.PORT || 4000);
 
 // MIDDLEAWARE
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_ORIGIN || "http://localhost:5173",
     credentials: true,
   }),
 );

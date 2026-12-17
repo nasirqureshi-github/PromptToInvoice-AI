@@ -120,7 +120,8 @@ const PricingCard = ({
                 }
               `}
             >
-              {pending ? <><LoadingSpinner /> Opening…</> : "Create invoice"}
+              {pending && <LoadingSpinner />}
+              Create invoice
             </span>
           </button>
         </SignedIn>
@@ -143,7 +144,8 @@ const PricingCard = ({
             `}
           >
             <span className={pricingCardStyles.ctaButtonText}>
-              {pending ? <><LoadingSpinner /> Opening sign in…</> : "Sign in to create invoices"}
+              {pending && <LoadingSpinner />}
+              Sign in to create invoices
             </span>
           </button>
         </SignedOut>
@@ -279,7 +281,7 @@ const Pricing = () => {
    }
 
   return (
-    <section id='pricing' className={pricingStyles.section}>
+    <section id='pricing' className={`${pricingStyles.section} scroll-mt-20`}>
     <div className={pricingStyles.bgElement1}></div>
      <div className={pricingStyles.bgElement2}></div>
       <div className={pricingStyles.bgElement3}></div>
@@ -292,14 +294,13 @@ const Pricing = () => {
          </div>
 
          <h2 className={pricingStyles.title}>
-             Simple,{""}
-             <span className={pricingStyles.titleGradient}>Fair Pricing</span>
+             Plans that fit <span className={pricingStyles.titleGradient}>your workflow</span>
          </h2>
          <p className={pricingStyles.description}>
           Start with the free plan and compare monthly or annual options.
          </p>
          <div style={{marginTop: 12}} className={pricingStyles.billingToggle}>
-           <button onClick={()=> setBillingPeriod("monthly")}
+           <button type="button" aria-pressed={billingPeriod === "monthly"} onClick={()=> setBillingPeriod("monthly")}
             className={`${pricingStyles.billingButton} ${
                 billingPeriod === "monthly" ? pricingStyles.billingButtonActive
                 : pricingStyles.billingButtonInactive
@@ -308,14 +309,14 @@ const Pricing = () => {
              Monthly
            </button>
 
-           <button onClick={()=> setBillingPeriod("annual")}
+           <button type="button" aria-pressed={billingPeriod === "annual"} onClick={()=> setBillingPeriod("annual")}
             className={`${pricingStyles.billingButton} ${
                 billingPeriod === "annual" ? pricingStyles.billingButtonActive
                 : pricingStyles.billingButtonInactive
             }`}
             >
              Annual
-             <span className={pricingStyles.billingBadge}>Annual rate</span>
+             <span className={pricingStyles.billingBadge}>Billed yearly</span>
            </button>
          </div>
         </div>

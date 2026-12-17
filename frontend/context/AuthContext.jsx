@@ -8,8 +8,9 @@ import {
   useMemo,
   useState,
 } from "react";
+import { API_BASE_URL } from "@/lib/config";
 
-const API_BASE = "http://localhost:4000";
+const API_BASE = API_BASE_URL;
 const TOKEN_KEY = "token";
 
 const AuthContext = createContext(null);

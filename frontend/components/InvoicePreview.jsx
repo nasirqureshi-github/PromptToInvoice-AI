@@ -4,9 +4,11 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { invoicePreviewStyles } from "@/assets/dummyStyles";
+import LoadingScreen from "@/components/LoadingIndicator";
 import { getNavState, setNavState } from "@/lib/navState";
+import { API_BASE_URL } from "@/lib/config";
 
-const API_BASE = "http://localhost:4000";
+const API_BASE = API_BASE_URL;
 const PROFILE_ENDPOINT = `${API_BASE}/api/businessProfile/me`;
 const INVOICE_ENDPOINT = (id) => `${API_BASE}/api/invoices/${id}`;
 
@@ -351,7 +353,7 @@ export default function InvoicePreview() {
   }, [invoice]);
 
   if (!invoice && (loadingInvoice || profileLoading)) {
-    return <div className="p-6">Loading…</div>;
+    return <LoadingScreen label="Loading invoice…" />;
   }
   if (!invoice) {
     return (

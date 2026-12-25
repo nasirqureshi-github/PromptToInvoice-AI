@@ -21,6 +21,7 @@ const DEFAULT_META = {
   address: "",
   phone: "",
   taxId: "", // EIN for US, VAT for Europe
+  bankDetails: "",
   logoUrl: null,
   stampUrl: null,
   signatureUrl: null,
@@ -126,6 +127,7 @@ const BusinessProfile = () => {
           address: data.address ?? "",
           phone: data.phone ?? "",
           taxId: data.taxId ?? data.gst ?? "", // Support legacy GST field
+          bankDetails: data.bankDetails ?? "",
           logoUrl: data.logoUrl ?? null,
           stampUrl: data.stampUrl ?? null,
           signatureUrl: data.signatureUrl ?? null,
@@ -200,14 +202,12 @@ const BusinessProfile = () => {
       const fd = new FormData();
 
       Object.entries(meta).forEach(([key, value]) => {
-        if (value !== null && value !== undefined) {
-          fd.append(key, value);
-        }
+        fd.append(key, value === null || value === undefined ? "" : value);
       });
 
-      if (files.logo) fd.append("logo", files.logo);
-      if (files.stamp) fd.append("stamp", files.stamp);
-      if (files.signature) fd.append("signature", files.signature);
+      if (files.logo) fd.append("logoName", files.logo);
+      if (files.stamp) fd.append("stampName", files.stamp);
+      if (files.signature) fd.append("signatureNameMeta", files.signature);
 
       const url = meta.profileId
         ? `${API_BASE}/api/businessProfile/${meta.profileId}`
@@ -238,6 +238,7 @@ const BusinessProfile = () => {
           address: saved.address ?? meta.address,
           phone: saved.phone ?? meta.phone,
           taxId: saved.taxId ?? saved.gst ?? meta.taxId, // Support legacy GST field
+          bankDetails: saved.bankDetails ?? meta.bankDetails,
           logoUrl: saved.logoUrl ?? meta.logoUrl,
           stampUrl: saved.stampUrl ?? meta.stampUrl,
           signatureUrl: saved.signatureUrl ?? meta.signatureUrl,
@@ -370,6 +371,18 @@ const BusinessProfile = () => {
                 onChange={(e) => updateMeta("taxId", e.target.value)}
                 placeholder="12-3456789 (US EIN) or GB123456789 (EU VAT)"
               />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className={businessProfileStyles.label}>Bank details / payment instructions</label>
+              <textarea
+                rows={3}
+                className={businessProfileStyles.textarea}
+                value={meta.bankDetails}
+                onChange={(e) => updateMeta("bankDetails", e.target.value)}
+                placeholder="Bank name, account name, IBAN or other payment instructions"
+              />
+              <p className="mt-2 text-xs text-slate-500">These details are included with new invoices and their PDF exports.</p>
             </div>
           </div>
         </div>
@@ -719,7 +732,7 @@ const BusinessProfile = () => {
                 aria-busy={saving}
                 className={businessProfileStyles.saveButton}
               >
-                {saving ? <LoadingSpinner /> : <SaveIcon className="w-4 h-4" />}{" "}
+                {saving ? <LoadingSpinner /> : <SaveIcon className="w-4 h-4 " />}{" "}
                 {saving ? "Saving…" : "Save Profile"}
               </button>
 

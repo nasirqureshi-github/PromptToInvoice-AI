@@ -26,19 +26,6 @@ const AppShell = ({ children }) => {
   });
 
   const [scrolled, setScrolled] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Check screen size for responsive behavior
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 1024);
-      if (window.innerWidth < 1024) setCollapsed(false);
-    };
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
-  }, []);
-
   useEffect(() => {
     try {
       localStorage.setItem("sidebar_collapsed", collapsed ? "true" : "false");
@@ -213,12 +200,12 @@ const AppShell = ({ children }) => {
           <div className={appShellStyles.sidebarContainer}>
             <div>
               <div
-                className={`${appShellStyles.logoContainer} ${collapsed ? appShellStyles.logoContainerCollapsed : ""
+                className={`${appShellStyles.logoContainer} ${collapsed ? `${appShellStyles.logoContainerCollapsed} flex-col-reverse gap-3` : ""
                   }`}
               >
                 <Link href="/" className={appShellStyles.logoLink} aria-label="PromptToInvoice home">
                   <div className="relative">
-                    <img src="/logo.png" alt="logo" className={appShellStyles.logoImage} />
+                    <img src="/p-logo.png" alt="PromptToInvoice" className={appShellStyles.logoImage} />
                     <div className="absolute inset-0 rounded-lg blur-sm group-hover:blur-md transition-all duration-300" />
                   </div>
 
@@ -230,11 +217,9 @@ const AppShell = ({ children }) => {
                   )}
                 </Link>
 
-                {!collapsed && (
-                  <button type="button" onClick={toggleSidebar} aria-label="Collapse sidebar" className={appShellStyles.collapseButton}>
+                <button type="button" onClick={toggleSidebar} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} className={`${appShellStyles.collapseButton} ${collapsed ? "ml-0" : "ml-auto"}`}>
                     <CollapseIcon collapsed={collapsed} />
-                  </button>
-                )}
+                </button>
               </div>
 
               {/* for navigations */}
@@ -274,16 +259,6 @@ const AppShell = ({ children }) => {
                   </button>
                 )}
 
-                <div className={appShellStyles.collapseSection}>
-                  <button onClick={toggleSidebar} className={`${appShellStyles.collapseButtonInner} ${collapsed ? appShellStyles.collapseButtonCollapsed : ""
-                    }`}
-                  >
-                    {!collapsed && (
-                      <span>{collapsed ? "Expand" : "Collapse"}</span>
-                    )}
-                    <CollapseIcon collapsed={collapsed} />
-                  </button>
-                </div>
               </div>
             </div>
           </div>
@@ -301,7 +276,7 @@ const AppShell = ({ children }) => {
             <div className={appShellStyles.mobileHeader}>
               <Link href='/' className={appShellStyles.mobileLogoLink}
                 onClick={() => setMobileOpen(false)}>
-                <img src="/logo.png" alt='logo' className={appShellStyles.mobileLogoImage} />
+                <img src="/p-logo.png" alt="PromptToInvoice" className={appShellStyles.mobileLogoImage} />
                 <span className={appShellStyles.mobileLogoText}>
                   PromptToInvoice
                 </span>
@@ -401,11 +376,6 @@ const AppShell = ({ children }) => {
                     <path d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
                 </button>
-                {!isMobile && (
-                  <button onClick={toggleSidebar} className={appShellStyles.desktopCollapseButton}>
-                    <CollapseIcon collapsed={collapsed} />
-                  </button>
-                )}
                 <div className={appShellStyles.welcomeContainer}>
                   <h2 className={appShellStyles.welcomeTitle}>
                     Welcome back,

@@ -219,6 +219,7 @@ export default function CreateInvoice() {
       fromAddress: "",
       fromPhone: "",
       fromTaxId: "", // EIN for US, VAT for Europe
+      bankDetails: "",
       client: { name: "", email: "", address: "", phone: "" },
       items: [
         { id: uid(), description: "Service / Item", qty: 1, unitPrice: 0 },
@@ -408,6 +409,7 @@ export default function CreateInvoice() {
           address: data.address ?? "",
           phone: data.phone ?? "",
           taxId: data.taxId ?? data.gst ?? "", // Support legacy GST field
+          bankDetails: data.bankDetails ?? "",
           defaultTaxPercent: data.defaultTaxPercent ?? 0,
           signatureOwnerName: data.signatureOwnerName ?? "",
           signatureOwnerTitle: data.signatureOwnerTitle ?? "",
@@ -446,6 +448,7 @@ export default function CreateInvoice() {
               ? serverProfile.phone
               : prev.fromPhone,
             fromTaxId: shouldOverwriteTaxId ? serverProfile.taxId : prev.fromTaxId,
+            bankDetails: prev.bankDetails || serverProfile.bankDetails,
             logoDataUrl:
               prev.logoDataUrl ||
               resolveImageUrl(serverProfile.logoUrl) ||
@@ -650,38 +653,69 @@ export default function CreateInvoice() {
     setLoading(true);
 
     try {
+      let invoiceToSave = { ...invoice };
+      const token = await obtainToken();
+      if (token && (invoiceToSave.taxPercent === undefined || invoiceToSave.taxPercent === null)) {
+        try {
+          const profileResponse = await fetch(`${API_BASE}/api/businessProfile/me`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+          });
+          if (profileResponse.ok) {
+            const profileJson = await profileResponse.json().catch(() => null);
+            const profile = profileJson?.data;
+            if (profile) {
+              invoiceToSave = {
+                ...invoiceToSave,
+                fromBusinessName: invoiceToSave.fromBusinessName || profile.businessName || "",
+                fromEmail: invoiceToSave.fromEmail || profile.email || "",
+                fromAddress: invoiceToSave.fromAddress || profile.address || "",
+                fromPhone: invoiceToSave.fromPhone || profile.phone || "",
+                fromTaxId: invoiceToSave.fromTaxId || profile.taxId || profile.gst || "",
+                bankDetails: invoiceToSave.bankDetails || profile.bankDetails || "",
+                logoDataUrl: invoiceToSave.logoDataUrl || resolveImageUrl(profile.logoUrl) || null,
+                taxPercent: Number(profile.defaultTaxPercent ?? 0),
+              };
+            }
+          }
+        } catch (profileError) {
+          console.warn("Could not refresh business defaults before saving:", profileError);
+        }
+      }
+      const taxPercent = Number(invoiceToSave.taxPercent ?? 0);
+
       // Build prepared object but OMIT invoiceNumber when empty so server auto-generates.
       const prepared = {
-        issueDate: invoice.issueDate || "",
-        dueDate: invoice.dueDate || "",
-        fromBusinessName: invoice.fromBusinessName || "",
-        fromEmail: invoice.fromEmail || "",
-        fromAddress: invoice.fromAddress || "",
-        fromPhone: invoice.fromPhone || "",
-        fromTaxId: invoice.fromTaxId || invoice.fromGst || "", // Support legacy GST field
-        client: invoice.client || {},
+        issueDate: invoiceToSave.issueDate || "",
+        dueDate: invoiceToSave.dueDate || "",
+        fromBusinessName: invoiceToSave.fromBusinessName || "",
+        fromEmail: invoiceToSave.fromEmail || "",
+        fromAddress: invoiceToSave.fromAddress || "",
+        fromPhone: invoiceToSave.fromPhone || "",
+        fromTaxId: invoiceToSave.fromTaxId || invoiceToSave.fromGst || "", // Support legacy GST field
+        bankDetails: invoiceToSave.bankDetails || "",
+        client: invoiceToSave.client || {},
         items: items || [],
-        currency: invoice.currency || "USD",
-        status: invoice.status || "draft",
-        taxPercent: Number(invoice.taxPercent ?? 18),
-        subtotal: computeTotals(items, invoice.taxPercent).subtotal,
-        tax: computeTotals(items, invoice.taxPercent).tax,
-        total: computeTotals(items, invoice.taxPercent).total,
-        logoDataUrl: invoice.logoDataUrl || null,
-        stampDataUrl: invoice.stampDataUrl || null,
-        signatureDataUrl: invoice.signatureDataUrl || null,
-        signatureName: invoice.signatureName || "",
-        signatureTitle: invoice.signatureTitle || "",
-        notes: invoice.notes || "",
-        localId: invoice.id,
+        currency: invoiceToSave.currency || "USD",
+        status: invoiceToSave.status || "draft",
+        taxPercent,
+        subtotal: computeTotals(items, taxPercent).subtotal,
+        tax: computeTotals(items, taxPercent).tax,
+        total: computeTotals(items, taxPercent).total,
+        logoDataUrl: invoiceToSave.logoDataUrl || null,
+        stampDataUrl: invoiceToSave.stampDataUrl || null,
+        signatureDataUrl: invoiceToSave.signatureDataUrl || null,
+        signatureName: invoiceToSave.signatureName || "",
+        signatureTitle: invoiceToSave.signatureTitle || "",
+        notes: invoiceToSave.notes || "",
+        localId: invoiceToSave.id,
       };
 
       // include invoiceNumber only if provided (we prefill for new invoices)
       if (
-        invoice.invoiceNumber &&
-        String(invoice.invoiceNumber).trim().length > 0
+        invoiceToSave.invoiceNumber &&
+        String(invoiceToSave.invoiceNumber).trim().length > 0
       ) {
-        prepared.invoiceNumber = String(invoice.invoiceNumber).trim();
+        prepared.invoiceNumber = String(invoiceToSave.invoiceNumber).trim();
       }
 
       const endpoint =
@@ -691,7 +725,6 @@ export default function CreateInvoice() {
       const method = isEditing && invoice.id ? "PUT" : "POST";
 
       // try to obtain auth token; if present include Authorization
-      const token = await obtainToken();
       const headers = { "Content-Type": "application/json" };
       if (token) headers["Authorization"] = `Bearer ${token}`;
 
@@ -772,11 +805,12 @@ export default function CreateInvoice() {
       try {
         const all = getStoredInvoices();
         const preparedLocal = {
-          ...invoice,
+          ...invoiceToSave,
           items,
-          subtotal: computeTotals(items, invoice.taxPercent).subtotal,
-          tax: computeTotals(items, invoice.taxPercent).tax,
-          total: computeTotals(items, invoice.taxPercent).total,
+          taxPercent,
+          subtotal: computeTotals(items, taxPercent).subtotal,
+          tax: computeTotals(items, taxPercent).tax,
+          total: computeTotals(items, taxPercent).total,
         };
         if (isEditing) {
           const idx = all.findIndex(

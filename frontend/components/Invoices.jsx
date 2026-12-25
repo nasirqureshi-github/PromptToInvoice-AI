@@ -4,13 +4,14 @@ import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import StatusBadge from "@/components/StatusBadge";
 import AiInvoiceModal from "@/components/AiInvoiceModal";
-import { LoadingSpinner } from "@/components/LoadingIndicator";
 import GeminiIcon from "@/components/GeminiIcon";
+import { LoadingSpinner } from "@/components/LoadingIndicator";
 import { invoicesStyles } from "@/assets/dummyStyles";
 import { useAuth } from "@/context/AuthContext";
 import { setNavState } from "@/lib/navState";
 import { useToast } from "@/components/ToastProvider";
 import { API_BASE_URL } from "@/lib/config";
+import ConfirmDialog from "@/components/ConfirmDialog";
 
 const API_BASE = API_BASE_URL;
 
@@ -280,6 +281,8 @@ export default function InvoicesPage() {
     // AI modal
     const [aiOpen, setAiOpen] = useState(false);
     const [aiLoading, setAiLoading] = useState(false);
+    const [invoiceToDelete, setInvoiceToDelete] = useState(null);
+    const [deletingInvoiceId, setDeletingInvoiceId] = useState("");
 
     // fetch invoices from backend (auth-aware)
     const fetchInvoices = useCallback(async () => {
@@ -416,8 +419,8 @@ export default function InvoicesPage() {
 
     // delete invoice (backend)
     async function handleDeleteInvoice(inv) {
-        if (!inv?.id) return;
-        if (!confirm(`Delete invoice ${inv.id}? This cannot be undone.`)) return;
+        if (!inv?.id || deletingInvoiceId) return;
+        setDeletingInvoiceId(inv.id);
         try {
             const token = await obtainToken();
             if (!token) {
@@ -446,7 +449,15 @@ export default function InvoicesPage() {
         } catch (err) {
             console.error("deleteInvoice error:", err);
             showToast(err?.message || "Failed to delete invoice.", "error");
+        } finally {
+            setDeletingInvoiceId("");
         }
+    }
+
+    async function confirmInvoiceDelete() {
+        if (!invoiceToDelete) return;
+        await handleDeleteInvoice(invoiceToDelete);
+        setInvoiceToDelete(null);
     }
 
     // AI flow: call AI -> create invoice on backend (requires auth).
@@ -752,7 +763,6 @@ async function handleGenerateFromAI(rawText) {
                         <GeminiIcon className="w-6 h-6 group-hover:scale-110 transition-transform flex-none" />
                         Create with AI
                     </button>
-
                     <button
                         type="button"
                         onClick={() => router.push("/app/create-invoice")}
@@ -1122,7 +1132,9 @@ async function handleGenerateFromAI(rawText) {
 
                                                 <button
                                                     type="button"
-                                                    onClick={() => handleDeleteInvoice(inv)}
+                                                    onClick={() => setInvoiceToDelete(inv)}
+                                                    disabled={Boolean(deletingInvoiceId)}
+                                                    aria-busy={deletingInvoiceId === inv.id}
                                                     className={invoicesStyles.sendButton}
                                                     title="Delete invoice"
                                                     style={{
@@ -1191,6 +1203,14 @@ async function handleGenerateFromAI(rawText) {
                 onClose={() => setAiOpen(false)}
                 onGenerate={handleGenerateFromAI}
                 initialText=""
+            />
+            <ConfirmDialog
+                open={Boolean(invoiceToDelete)}
+                title="Delete invoice?"
+                message={invoiceToDelete ? `Are you sure you want to delete invoice ${invoiceToDelete.id}? This action cannot be undone.` : ""}
+                pending={Boolean(deletingInvoiceId)}
+                onCancel={() => setInvoiceToDelete(null)}
+                onConfirm={confirmInvoiceDelete}
             />
         </div>
     );

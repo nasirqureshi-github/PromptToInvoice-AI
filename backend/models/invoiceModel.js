@@ -51,6 +51,7 @@ const invoiceSchema = new mongoose.Schema({
     fromAddress: { type: String, default: "" },
     fromPhone: { type: String, default: "" },
     fromTaxId: { type: String, default: "" }, // EIN for US, VAT for Europe
+    bankDetails: { type: String, default: "" },
 
       // Client info
     client: {

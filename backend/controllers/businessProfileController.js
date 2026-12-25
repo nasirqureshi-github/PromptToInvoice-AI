@@ -41,6 +41,7 @@ export async function createBusinessProfile(req,res) {
       address: body.address || "",
       phone: body.phone || "",
       taxId: body.taxId || body.gst || "", // Support legacy GST field
+      bankDetails: body.bankDetails || "",
       logoUrl: fileUrls.logoUrl || body.logoUrl || null,
       stampUrl: fileUrls.stampUrl || body.stampUrl || null,
       signatureUrl: fileUrls.signatureUrl || body.signatureUrl || null,
@@ -101,6 +102,7 @@ export async function updateBusinessProfile(req,res){
     if (body.email !== undefined) update.email = body.email;
     if (body.address !== undefined) update.address = body.address;
     if (body.phone !== undefined) update.phone = body.phone;
+    if (body.bankDetails !== undefined) update.bankDetails = body.bankDetails;
     if (body.taxId !== undefined) update.taxId = body.taxId;
     else if (body.gst !== undefined) update.taxId = body.gst; // Support legacy GST field
 

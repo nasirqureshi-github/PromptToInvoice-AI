@@ -9,7 +9,7 @@ export const metadata = {
   },
   description: "Create, manage, and share professional invoices in minutes with PromptToInvoice.",
   icons: {
-    icon: "/favicon.svg",
+    icon: "/p-logo.png",
   },
 };
 

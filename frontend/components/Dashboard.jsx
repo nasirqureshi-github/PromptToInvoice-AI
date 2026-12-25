@@ -10,6 +10,7 @@ import StatusBadge from '@/components/StatusBadge';
 import { LoadingSpinner } from '@/components/LoadingIndicator';
 import { useToast } from '@/components/ToastProvider';
 import { API_BASE_URL } from '@/lib/config';
+import ConfirmDialog from '@/components/ConfirmDialog';
 
 /* normalize client object */
 function normalizeClient(raw) {
@@ -77,6 +78,7 @@ const Dashboard = () => {
   const [error, setError] = useState(null);
   const [businessProfile, setBusinessProfile] = useState(null);
   const [deletingInvoiceId, setDeletingInvoiceId] = useState("");
+  const [invoiceToDelete, setInvoiceToDelete] = useState(null);
 
   const fetchInvoices = useCallback(async () => {
     setLoading(true);
@@ -193,7 +195,6 @@ const Dashboard = () => {
 
   async function deleteInvoice(inv) {
     if (!inv?.id || deletingInvoiceId) return;
-    if (!window.confirm(`Delete invoice ${inv.id}? This cannot be undone.`)) return;
 
     setDeletingInvoiceId(inv.id);
     try {
@@ -227,6 +228,12 @@ const Dashboard = () => {
     } finally {
       setDeletingInvoiceId("");
     }
+  }
+
+  async function confirmDeleteInvoice() {
+    if (!invoiceToDelete) return;
+    await deleteInvoice(invoiceToDelete);
+    setInvoiceToDelete(null);
   }
 
   return (
@@ -295,7 +302,7 @@ const Dashboard = () => {
               <div className={dashboardStyles.quickActionsContainer}>
                 <button type="button" onClick={() => router.push("/app/create-invoice")} className={`${dashboardStyles.quickActionButton} ${dashboardStyles.quickActionBlue}`}>
                   <div className={`${dashboardStyles.quickActionIconContainer} ${dashboardStyles.quickActionIconBlue}`}>
-                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg className="w-4 h-4 text-emerald-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M12 5v14m-7-7h14" />
                     </svg>
                   </div>
@@ -388,7 +395,7 @@ const Dashboard = () => {
                               title="Delete invoice"
                               disabled={Boolean(deletingInvoiceId)}
                               aria-busy={deletingInvoiceId === inv.id}
-                              onClick={(event) => { event.stopPropagation(); deleteInvoice(inv); }}
+                              onClick={(event) => { event.stopPropagation(); setInvoiceToDelete(inv); }}
                               className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 hover:text-rose-700 disabled:cursor-wait disabled:opacity-60"
                             >
                               {deletingInvoiceId === inv.id ? <LoadingSpinner /> : <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -424,6 +431,14 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
+      <ConfirmDialog
+        open={Boolean(invoiceToDelete)}
+        title="Delete invoice?"
+        message={invoiceToDelete ? `Are you sure you want to delete invoice ${invoiceToDelete.id}? This action cannot be undone.` : ""}
+        pending={Boolean(deletingInvoiceId)}
+        onCancel={() => setInvoiceToDelete(null)}
+        onConfirm={confirmDeleteInvoice}
+      />
     </div>
   );
 };

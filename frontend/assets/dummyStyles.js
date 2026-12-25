@@ -127,7 +127,7 @@ export const createInvoiceStyles = {
   headerContainer: "flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4",
   headerTitle: "text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight",
   headerSubtitle: "mt-2 text-lg text-gray-600 max-w-3xl",
-  headerButtonContainer: "flex items-center gap-3",
+  headerButtonContainer: "flex flex-wrap items-center gap-3",
   
   // Cards/Sections
 cardContainer: "bg-white/80 backdrop-blur-xl rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-200/60 shadow-sm w-full",
@@ -409,7 +409,7 @@ export const dashboardStyles = {
   quickActionText: "font-medium",
   
   // Quick Action Color Variants
-  quickActionBlue: "bg-blue-50 text-blue-800 hover:bg-blue-100",
+  quickActionBlue: "bg-emerald-50 text-slate-900 hover:bg-emerald-100 hover:text-slate-900",
   quickActionGray: "text-slate-600 hover:bg-slate-50 hover:text-slate-950",
   
   // Table Styles
@@ -417,7 +417,7 @@ export const dashboardStyles = {
   tableHeaderContent: "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
   tableTitle: "text-sm font-semibold tracking-tight text-slate-900 sm:text-base",
   tableSubtitle: "mt-1 text-xs text-slate-500",
-  tableActionButton: "inline-flex items-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-50 sm:self-auto",
+  tableActionButton: "inline-flex items-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-50 sm:self-auto",
   
   // Table
   tableContainer: "overflow-x-auto",
@@ -426,12 +426,12 @@ export const dashboardStyles = {
   tableHeaderCell: "whitespace-nowrap px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500 sm:px-5",
   tableHeaderCellRight: "px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider",
   tableBody: "divide-y divide-slate-100",
-  tableRow: "group cursor-pointer transition-colors duration-150 hover:bg-slate-50/80",
+  tableRow: "group cursor-pointer transition-colors duration-150 hover:bg-emerald-50/50",
   tableCell: "whitespace-nowrap px-4 py-3.5 sm:px-5",
   
   // Client Avatar
-  clientAvatar: "flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-800 ring-1 ring-blue-100 transition-transform duration-150 group-hover:scale-105",
-  clientInfo: "text-[13px] font-semibold text-slate-800 transition-colors group-hover:text-blue-700",
+  clientAvatar: "flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-900 ring-1 ring-emerald-100 transition-transform duration-150 group-hover:scale-105",
+  clientInfo: "text-[13px] font-semibold text-slate-800 transition-colors group-hover:text-emerald-900",
   clientSubInfo: "mt-0.5 text-[10px] text-slate-400",
   
   // Amount Cell
@@ -441,7 +441,7 @@ export const dashboardStyles = {
   dateCell: "text-xs tabular-nums text-slate-600",
   
   // Action Button
-  actionButton: "group/btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-semibold text-slate-500 transition hover:bg-blue-50 hover:text-blue-700",
+  actionButton: "group/btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-900",
   
   // Empty State
   emptyState: "px-6 py-14 text-center",
@@ -467,7 +467,7 @@ export const invoicesStyles = {
   headerTitle: "text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight",
   headerSubtitle: "mt-2 text-lg text-gray-600 max-w-3xl",
   headerActions: "flex items-center gap-3",
-  aiButton: "inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 font-medium shadow-sm group",
+  aiButton: "inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-emerald-200 bg-white text-emerald-900 hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-200 font-medium shadow-sm group",
   createButton: "inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:from-blue-700 hover:to-indigo-700 transform hover:scale-105 transition-all duration-200 shadow-lg",
   
   // Stats Overview
@@ -1055,7 +1055,7 @@ export const kpiCardStyles = {
   
   // Icon
   iconContainer: "flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br shadow-sm transition-transform duration-200 group-hover:scale-105",
-  icon: "h-[18px] w-[18px] text-white",
+  icon: "h-[18px] w-[18px] text-slate-950",
   
   // Trend Badge
   trendBadge: "inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-semibold",
@@ -1067,8 +1067,8 @@ export const kpiCardStyles = {
   
   // Text Content
   textContent: "space-y-1.5",
-  title: "text-xs font-medium text-slate-500",
-  value: "text-2xl font-semibold tracking-[-0.04em] text-slate-950 tabular-nums lg:text-[1.8rem]",
+  title: "text-sm font-semibold text-slate-800",
+  value: "text-[1.9rem] font-bold tracking-[-0.04em] text-slate-950 tabular-nums lg:text-[2rem]",
   
   // Hint
   hint: "flex items-center gap-1 text-[11px] font-medium text-slate-400",
@@ -1085,7 +1085,7 @@ export const kpiCardStyles = {
     default: "from-blue-500 to-indigo-600",
     revenue: "from-emerald-500 to-green-600",
     growth: "from-blue-500 to-cyan-600", 
-    document: "from-indigo-500 to-purple-600",
+    document: "from-emerald-100 to-green-100",
     clock: "from-amber-500 to-orange-600"
   },
   

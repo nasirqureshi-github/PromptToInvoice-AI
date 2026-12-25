@@ -11,6 +11,7 @@ const businessProfileSchema = new mongoose.Schema({
     address: {type: String, required: false, default: ""},
     phone:{type: String, required: false, default: ""},
     taxId:{type: String, required: false, default: ""}, // EIN (US) or VAT (Europe)
+    bankDetails: {type: String, required: false, default: ""},
 
 
     // for images

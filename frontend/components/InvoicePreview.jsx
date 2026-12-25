@@ -69,6 +69,8 @@ const defaultProfile = {
   address: "",
   phone: "",
   gst: "",
+  taxId: "",
+  bankDetails: "",
   stampDataUrl: null,
   signatureDataUrl: null,
   logoDataUrl: null,
@@ -275,6 +277,8 @@ export default function InvoicePreview() {
             address: data.address ?? defaultProfile.address,
             phone: data.phone ?? defaultProfile.phone,
             gst: data.gst ?? defaultProfile.gst,
+            taxId: data.taxId ?? data.gst ?? defaultProfile.taxId,
+            bankDetails: data.bankDetails ?? defaultProfile.bankDetails,
             stampDataUrl:
               data.stampUrl ?? data.stampDataUrl ?? defaultProfile.stampDataUrl,
             signatureDataUrl:
@@ -307,8 +311,7 @@ export default function InvoicePreview() {
       }
     }
 
-    const stored = readJSON("business_profile", null);
-    if (!stored) fetchProfile();
+    fetchProfile();
     return () => {
       mounted = false;
     };
@@ -377,7 +380,7 @@ export default function InvoicePreview() {
               Invoice Not Found
             </h3>
             <p className={invoicePreviewStyles.emptyStateMessage}>
-              The invoice you're looking for doesn't exist or may have been
+              The invoice you&apos;re looking for doesn&apos;t exist or may have been
               deleted.
             </p>
             <div className="mt-6">
@@ -598,6 +601,14 @@ export default function InvoicePreview() {
                       {invoiceCurrency}
                     </span>
                   </div>
+                  {(invoice.bankDetails || profile.bankDetails) && (
+                    <div className={invoicePreviewStyles.paymentDetailRow}>
+                      <span className={invoicePreviewStyles.paymentDetailLabel}>Bank / Payment:</span>
+                      <span className={invoicePreviewStyles.paymentDetailValue} style={{ whiteSpace: "pre-line", textAlign: "right" }}>
+                        {invoice.bankDetails || profile.bankDetails}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

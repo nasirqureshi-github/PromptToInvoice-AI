@@ -195,6 +195,7 @@ export async function createInvoice(req, res) {
       fromAddress: body.fromAddress || "",
       fromPhone: body.fromPhone || "",
       fromTaxId: body.fromTaxId || body.fromGst || "", // Support legacy GST field
+      bankDetails: body.bankDetails || "",
       client: normalizeClient(body.client),
       items,
       subtotal: totals.subtotal,
@@ -427,6 +428,7 @@ export async function updateInvoice(req, res) {
       fromAddress: body.fromAddress ?? existing.fromAddress,
       fromPhone: body.fromPhone ?? existing.fromPhone,
       fromTaxId: body.fromTaxId ?? body.fromGst ?? existing.fromTaxId ?? existing.fromGst,
+      bankDetails: body.bankDetails ?? existing.bankDetails ?? "",
       client:
         body.client !== undefined
           ? normalizeClient(body.client)

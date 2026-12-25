@@ -104,8 +104,11 @@ const KpiCard = ({  title,
            <div className={kpiCardStyles.iconTrendContainer}>
             <div className={`${kpiCardStyles.iconContainer} ${getIconColor(
                 iconType
-            )}`}>
-                <IconComponent className={kpiCardStyles.icon} />
+            )}`} data-kpi-icon={iconType}>
+                <IconComponent
+                  className={kpiCardStyles.icon}
+                  style={iconType === "document" ? { color: "#111827" } : undefined}
+                />
                 </div>
                 {trend !== undefined && (
                     <div className={`${kpiCardStyles.trendBadge} ${getTrendColor(

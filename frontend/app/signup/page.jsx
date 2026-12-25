@@ -47,6 +47,10 @@ const Signup = () => {
     <div className={loginStyles.root}>
       <div className={loginStyles.container}>
         <div className={loginStyles.formContainer}>
+          <Link href="/" className="auth-brand">
+            <img src="/p-logo.png" alt="" />
+            <span><strong>PromptToInvoice</strong><small>Invoice workspace</small></span>
+          </Link>
           <h1 className={loginStyles.title}>Create your account</h1>
           <p className={loginStyles.subtitle}>Start generating invoices in seconds</p>
 

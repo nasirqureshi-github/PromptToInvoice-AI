@@ -20,7 +20,7 @@ export default function Features() {
     <section id="how-it-works" className="landing-process">
       <div className="landing-wrap">
         <div className="process-intro"><h2>From a quick work note<br/>to a client-ready PDF.</h2><p>Create a draft, check the details, and keep your invoices organized in one straightforward workspace.</p></div>
-        <div className="process-grid"><img className="process-photo" src="/lady.png" alt="Designer preparing an invoice at her workspace"/><div className="process-steps">{steps.map(([number,title,body]) => <article className="process-step" key={number}><span>{number}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></div>
+        <div className="process-grid"><img className="process-photo" src="/man.jpg" alt="Man preparing an invoice at his workspace"/><div className="process-steps">{steps.map(([number,title,body]) => <article className="process-step" key={number}><span>{number}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></div>
       </div>
     </section>
     <section id="features" className="landing-highlights"><div className="landing-wrap highlights-grid"><div className="highlights-intro"><h2>Every detail your client needs, ready to send.</h2><p>Beyond turning notes into line items, PromptToInvoice keeps your tax rules, payment terms, and business identity consistent across every invoice you issue.</p></div><div className="highlight-cards">{highlights.map(([Icon,title,body]) => <article key={title} className="highlight-card"><span><Icon size={18}/></span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>

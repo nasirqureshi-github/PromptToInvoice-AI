@@ -27,7 +27,7 @@ export default function Hero() {
           <a className="landing-button landing-button-light" href="#how-it-works">See how it works</a>
         </div>
       </div>
-      <div className="sample-window" aria-label="Example invoice workspace">
+      <div className="sample-window" role="img" aria-label="Example invoice workspace preview">
         <div className="sample-browser"><div className="sample-dots"><i/><i/><i/></div><div className="sample-url"><LockKeyhole size={12}/> app.prompttoinvoice.com/drafts/INV-1048</div><span className="sample-draft">Draft</span></div>
         <div className="sample-body">
           <div className="sample-prompt"><div className="sample-label-row"><b>AI Prompt</b><span>AI-ready</span></div><div className="sample-textarea">4-day product design sprint for Morrow &amp; Co. ($3,600) + prototype handoff ($1,800), Net 14</div><button className="sample-generate">Generate invoice <ArrowRight size={16}/></button><b className="sample-small-heading">Switch sample client</b><div className="sample-chips"><span>Morrow &amp; Co.</span><span>Northstar Labs</span><span>Finch Studio</span></div><div className="sample-profile"><span><BriefcaseBusiness size={16}/></span><div><b>Business profile</b><small>Logo &amp; tax details saved</small></div></div></div>

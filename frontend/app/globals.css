@@ -534,7 +534,7 @@ body { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; }
 .landing-hero-copy p { max-width: 470px; margin: 18px 0 25px; color: #46514d; font-size: 18px; line-height: 1.56; }
 .landing-actions { display: flex; flex-wrap: wrap; gap: 16px; }
 .landing-actions button { border: 0; }
-.sample-window { min-width: 0; overflow: hidden; border: 1px solid #bdc9c3; border-radius: 17px; background: #fff; box-shadow: 0 14px 23px rgba(24, 36, 31, .12); }
+.sample-window { min-width: 0; overflow: hidden; border: 1px solid #bdc9c3; border-radius: 17px; background: #fff; box-shadow: 0 14px 23px rgba(24, 36, 31, .12); user-select: none; -webkit-user-select: none; }
 .sample-browser { height: 47px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; background: #f0f3f0; border-bottom: 1px solid var(--line); }
 .sample-dots { display: flex; gap: 6px; }.sample-dots i { display: block; width: 10px; height: 10px; border-radius: 50%; background: #bec9c3; }
 .sample-url { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; color: #46514d; background: #fff; font: 12px ui-monospace, monospace; white-space: nowrap; }
@@ -543,7 +543,7 @@ body { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; }
 .sample-prompt { display: flex; flex-direction: column; padding: 17px 16px; background: #f0f3f0; border-right: 1px solid var(--line); }
 .sample-label-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; }.sample-label-row span { color: var(--green); font-family: ui-monospace, monospace; }
 .sample-textarea { height: 84px; overflow: hidden; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: white; color: #333c38; font-size: 13px; line-height: 1.5; }
-.sample-generate, .sample-total button { display: flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 8px; background: var(--green); color: white; font-size: 12px; font-weight: 650; }
+.sample-generate, .sample-total button { display: flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 8px; background: var(--green); color: white; font-size: 12px; font-weight: 650; cursor: default; }
 .sample-generate { min-height: 33px; margin-top: 7px; }.sample-small-heading { margin-top: 12px; color: #45504b; font-size: 12px; }
 .sample-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }.sample-chips span { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; color: #46514d; background: white; font-size: 11px; }.sample-chips span:first-child { color: var(--green); background: var(--green-soft); }
 .sample-profile { display: flex; align-items: center; gap: 9px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }.sample-profile > span, .highlight-card > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--green-soft); color: var(--green); }.sample-profile b, .sample-profile small { display: block; font-size: 12px; }.sample-profile small { margin-top: 2px; color: #56615d; }

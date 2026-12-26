@@ -2,8 +2,6 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import { connectDB } from "./config/db.js";
-import path from "path";
-import { fileURLToPath } from "node:url";
 import authRouter from "./routes/authRouter.js";
 import invoiceRouter from "./routes/invoiceRouter.js";
 import businessProfileRouter from "./routes/businessProfileRouter.js";
@@ -11,8 +9,6 @@ import aiInvoiceRouter from "./routes/aiInvoiceRouter.js";
 
 const app = express();
 const port = Number(process.env.PORT || 4000);
-const backendDirectory = path.dirname(fileURLToPath(import.meta.url));
-const uploadDirectory = path.join(backendDirectory, "uploads");
 
 // MIDDLEAWARE
 app.use(
@@ -28,8 +24,6 @@ app.use(express.urlencoded({ limit: "20mb", extended: true }));
 connectDB();
 
 // ROUTE
-app.use("/uploads", express.static(uploadDirectory));
-
 app.use("/api/auth", authRouter);
 app.use("/api/invoices", invoiceRouter); // plural
 app.use("/api/businessProfile", businessProfileRouter);

@@ -263,9 +263,9 @@ const Dashboard = () => {
       ) : null}
 
       <div className={dashboardStyles.kpiGrid}>
-        <KpiCard title="Total invoices" value={kpis.totalInvoices} hint="Invoices in your workspace" iconType="document" />
-        <KpiCard title="Paid amount" value={currencyFmt(kpis.totalPaid, "USD")} hint="Total marked as paid" iconType="revenue" />
-        <KpiCard title="Outstanding" value={currencyFmt(kpis.totalUnpaid, "USD")} hint="Amount not yet marked paid" iconType="clock" />
+        <KpiCard title="Total invoices" value={error ? "—" : kpis.totalInvoices} loading={loading} hint="Invoices in your workspace" iconType="document" />
+        <KpiCard title="Paid amount" value={error ? "—" : currencyFmt(kpis.totalPaid, "USD")} loading={loading} hint="Total marked as paid" iconType="revenue" />
+        <KpiCard title="Outstanding" value={error ? "—" : currencyFmt(kpis.totalUnpaid, "USD")} loading={loading} hint="Amount not yet marked paid" iconType="clock" />
       </div>
 
       <div className={dashboardStyles.mainGrid}>
@@ -275,18 +275,18 @@ const Dashboard = () => {
             <div className='space-y-3'>
               <div className={dashboardStyles.quickStatsRow}>
                 <span className={dashboardStyles.quickStatsLabel}>Paid invoices</span>
-                <span className={dashboardStyles.quickStatsValue}>{kpis.paidCount}</span>
+                <span className={dashboardStyles.quickStatsValue} aria-live="polite">{loading ? <span aria-label="Loading" className="inline-block h-4 w-8 animate-pulse rounded bg-slate-200 align-middle" /> : error ? "—" : kpis.paidCount}</span>
               </div>
               <div className={dashboardStyles.quickStatsRow}>
                 <span className={dashboardStyles.quickStatsLabel}>Paid rate</span>
                 <span className={dashboardStyles.quickStatsValue}>
-                  {kpis.totalInvoices > 0 ? ((kpis.paidCount / kpis.totalInvoices) * 100).toFixed(1) : 0}%
+                  {loading ? <span aria-label="Loading" className="inline-block h-4 w-10 animate-pulse rounded bg-slate-200 align-middle" /> : error ? "—" : `${kpis.totalInvoices > 0 ? ((kpis.paidCount / kpis.totalInvoices) * 100).toFixed(1) : 0}%`}
                 </span>
               </div>
               <div className={dashboardStyles.quickStatsRow}>
                 <span className={dashboardStyles.quickStatsLabel}>Average invoice</span>
                 <span className={dashboardStyles.quickStatsValue}>
-                  {currencyFmt(kpis.totalInvoices > 0 ? (kpis.totalPaid + kpis.totalUnpaid) / kpis.totalInvoices : 0, "USD")}
+                  {loading ? <span aria-label="Loading" className="inline-block h-4 w-16 animate-pulse rounded bg-slate-200 align-middle" /> : error ? "—" : currencyFmt(kpis.totalInvoices > 0 ? (kpis.totalPaid + kpis.totalUnpaid) / kpis.totalInvoices : 0, "USD")}
                 </span>
               </div>
             </div>
@@ -406,8 +406,15 @@ const Dashboard = () => {
                       </tr>
                     );
                   })}
+                  {loading && (
+                    <tr>
+                      <td colSpan={5} className="px-4 py-8 text-center text-sm text-slate-500">
+                        <span role="status" aria-live="polite" className="inline-flex items-center gap-2"><LoadingSpinner /> Loading recent invoices…</span>
+                      </td>
+                    </tr>
+                  )}
                   {/* if no invoices */}
-                  {recent.length === 0 && !loading &&(
+                  {recent.length === 0 && !loading && !error &&(
                     <tr>
                       <td colSpan={5} className={dashboardStyles.emptyState}>
                           <div className={dashboardStyles.emptyStateText}>

@@ -74,6 +74,7 @@ const MetricIcons = {
 
 const KpiCard = ({  title,
   value,
+  loading = false,
   hint,
   iconType = "default",
   trend,
@@ -134,7 +135,11 @@ const KpiCard = ({  title,
 
            <div className={kpiCardStyles.textContent}>
            <div className={kpiCardStyles.title}>{title}</div>
-           <div className={kpiCardStyles.value}>{value}</div>
+           <div className={kpiCardStyles.value} aria-live="polite">
+            {loading ? (
+              <span aria-label="Loading" className="inline-block h-8 w-20 animate-pulse rounded-md bg-slate-200 align-middle" />
+            ) : value}
+           </div>
            {hint && (
             <div className={kpiCardStyles.hint}>
                  <svg

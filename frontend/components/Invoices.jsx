@@ -264,7 +264,7 @@ export default function InvoicesPage() {
     }, [getToken]);
 
     const [allInvoices, setAllInvoices] = useState([]);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
     // filters
@@ -827,38 +827,38 @@ async function handleGenerateFromAI(rawText) {
             {/* Stats */}
             <div className={invoicesStyles.statsGrid}>
                 <div className={invoicesStyles.statCard}>
-                    <div className={invoicesStyles.statValue}>{allInvoices.length}</div>
+                    <div className={invoicesStyles.statValue} aria-live="polite">{loading ? <span aria-label="Loading" className="inline-block h-7 w-12 animate-pulse rounded bg-slate-200 align-middle" /> : error ? "—" : allInvoices.length}</div>
                     <div className={invoicesStyles.statLabel}>Total Invoices</div>
                 </div>
                 <div className={invoicesStyles.statCard}>
                     <div className={invoicesStyles.statValue}>
-                        {
+                        {loading ? <span aria-label="Loading" className="inline-block h-7 w-10 animate-pulse rounded bg-slate-200 align-middle" /> : error ? "—" : (
                             allInvoices.filter(
                                 (inv) => (inv.status || "").toString().toLowerCase() === "paid"
                             ).length
-                        }
+                        )}
                     </div>
                     <div className={invoicesStyles.statLabel}>Paid</div>
                 </div>
                 <div className={invoicesStyles.statCard}>
                     <div className={invoicesStyles.statValue}>
-                        {
+                        {loading ? <span aria-label="Loading" className="inline-block h-7 w-10 animate-pulse rounded bg-slate-200 align-middle" /> : error ? "—" : (
                             allInvoices.filter((inv) =>
                                 ["unpaid", "overdue"].includes(
                                     (inv.status || "").toString().toLowerCase()
                                 )
                             ).length
-                        }
+                        )}
                     </div>
                     <div className={invoicesStyles.statLabel}>Unpaid</div>
                 </div>
                 <div className={invoicesStyles.statCard}>
                     <div className={invoicesStyles.statValue}>
-                        {
+                        {loading ? <span aria-label="Loading" className="inline-block h-7 w-10 animate-pulse rounded bg-slate-200 align-middle" /> : error ? "—" : (
                             allInvoices.filter(
                                 (inv) => (inv.status || "").toString().toLowerCase() === "draft"
                             ).length
-                        }
+                        )}
                     </div>
                     <div className={invoicesStyles.statLabel}>Drafts</div>
                 </div>
@@ -876,9 +876,9 @@ async function handleGenerateFromAI(rawText) {
                     <div className={invoicesStyles.filtersCount}>
                         Showing{" "}
                         <span className={invoicesStyles.filtersCountNumber}>
-                            {filtered.length}
+                            {loading ? "—" : filtered.length}
                         </span>{" "}
-                        of {allInvoices.length} invoices
+                        of {loading ? "—" : allInvoices.length} invoices
                     </div>
                 </div>
 

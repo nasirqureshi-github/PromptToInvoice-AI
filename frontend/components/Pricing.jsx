@@ -7,14 +7,14 @@ import { useAuth } from "@/context/AuthContext";
 
 const plans = {
   monthly: [
-    { title: "Starter", price: "$0", description: "Perfect for freelancers and small projects", features: ["5 invoices per month", "AI-assisted invoice drafts", "Business profile settings", "Invoice preview and editing", "PDF export"], cta: "Start for free" },
-    { title: "Professional", price: "$29", description: "For growing businesses and agencies", features: ["Unlimited invoices", "AI-assisted invoice drafts", "Business branding and logo", "Invoice search and status filters", "Tax and currency settings", "Preview and PDF export"], popular: true, cta: "Start 14-day free trial" },
-    { title: "Enterprise", price: "$99", description: "For large organizations with custom needs", features: ["Everything in Professional", "Business profile and branding", "Invoice search and management", "Tax and currency settings", "PDF preview and export"], cta: "Contact sales" },
+    { title: "Starter", price: "$0", description: "Perfect for freelancers and small projects", features: ["5 invoices per month", "AI-assisted invoice drafts", "Business profile settings", "Invoice preview and editing", "PDF export"], cta: "Get Started Free" },
+    { title: "Professional", price: "$29", description: "For growing businesses and agencies", features: ["50 invoices per month", "AI-assisted invoice drafts", "Business branding and logo", "Invoice search and status filters", "Tax and currency settings", "Preview and PDF export"], popular: true, cta: "Get Started Now" },
+    { title: "Enterprise", price: "$99", description: "For large organizations with custom needs", features: ["Everything in Professional", "Unlimited invoices", "Business profile and branding", "Invoice search and management", "Tax and currency settings", "PDF preview and export"], cta: "Get Started Now" },
   ],
   annual: [
-    { title: "Starter", price: "$0", description: "Perfect for freelancers and small projects", features: ["5 invoices per month", "AI-assisted invoice drafts", "Business profile settings", "Invoice preview and editing", "PDF export"], cta: "Start for free" },
-    { title: "Professional", price: "$24", description: "For growing businesses and agencies", features: ["Unlimited invoices", "AI-assisted invoice drafts", "Business branding and logo", "Invoice search and status filters", "Tax and currency settings", "Preview and PDF export"], popular: true, cta: "Start 14-day free trial" },
-    { title: "Enterprise", price: "$79", description: "For large organizations with custom needs", features: ["Everything in Professional", "Business profile and branding", "Invoice search and management", "Tax and currency settings", "PDF preview and export"], cta: "Contact sales" },
+    { title: "Starter", price: "$0", description: "Perfect for freelancers and small projects", features: ["5 invoices per month", "AI-assisted invoice drafts", "Business profile settings", "Invoice preview and editing", "PDF export"], cta: "Get Started Free" },
+    { title: "Professional", price: "$24", description: "For growing businesses and agencies", features: ["50 invoices per month", "AI-assisted invoice drafts", "Business branding and logo", "Invoice search and status filters", "Tax and currency settings", "Preview and PDF export"], popular: true, cta: "Get Started Now" },
+    { title: "Enterprise", price: "$79", description: "For large organizations with custom needs", features: ["Everything in Professional", "Unlimited invoices", "Business profile and branding", "Invoice search and management", "Tax and currency settings", "PDF preview and export"], cta: "Get Started Now" },
   ],
 };
 
